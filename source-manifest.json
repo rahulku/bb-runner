@@ -1,6 +1,6 @@
 {
   "schema": "bugsbuddy.component-export/1",
-  "sourceRevision": "797c05d83e5ee4c5ce4cba9db012cfa6b53d300b",
+  "sourceRevision": "e1727eed47ad9037a712877993336f01dcb60e32",
   "workingTree": "Includes uncommitted extraction; this is not a signed release or image provenance attestation.",
   "imageSourceSha256": {
     "Dockerfile": "3ab808b3d3f9fcfc1587c0445431f5e0ad298d68ecb90324a4b49ecf8b9790ab",

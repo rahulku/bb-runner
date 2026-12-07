@@ -1,0 +1,53 @@
+{
+  "schema": "bugsbuddy.runner-redistribution-material-receipt/1",
+  "version": "0.1.0",
+  "status": "assembled-for-distributor-review",
+  "publicationApproved": false,
+  "redistributionApproved": false,
+  "candidateRun": "https://github.com/rahulku/bb-runner/actions/runs/47874454432",
+  "sourceRevision": "8e7a36e9ba0faea4ffd3713c7fd79233695d7c4b",
+  "sourceFingerprint": "sha256:e98d83a305b348685583605868868cfc2da97d9a87f58e0cc1125655fd1949cd",
+  "materialDirectory": "generated-artifacts/bugsbuddy-runner-prepared-material-0.1.0",
+  "archives": [
+    {
+      "file": "bugsbuddy-runner-0.1.0-notices.zip",
+      "bytes": 5795265,
+      "sha256": "4240767f7ee6e62445f0cbb89fa76ab49430768b77c6fc48c4052cd7d127ee6b",
+      "internalManifestFiles": 1463
+    },
+    {
+      "file": "bugsbuddy-runner-0.1.0-sources.tar",
+      "bytes": 1261250560,
+      "sha256": "1001bda7b918956c81d391acae5c1040c6f16dbb829de655ff7284df646bafac",
+      "internalManifestFiles": 1168
+    }
+  ],
+  "scope": {
+    "exactOSSourceVersionsCollected": 168,
+    "registrySourceArchivesIncluded": 455,
+    "bundledClientNativeSourceCrates": 7,
+    "registryPackagesOutsideLinuxLockReachability": 79,
+    "priorRustNoticeGaps": {
+      "actualNoticeTextsRetrieved": 9,
+      "outsideLinuxLockReachability": 17,
+      "officialReferenceLicenseWithDisclosure": 1
+    },
+    "referencedCopiedFilesCompared": 289,
+    "referencedCopiedFilesMatched": 288,
+    "remainingReferencedDifference": "The nightly multirust-channel-manifest.toml changed; the reference comparison is retained in the bundle. This is not a claim of identical images."
+  },
+  "remainingRequirements": [
+    "Distributor review of notices, scope exclusions and fs_at reference-license disclosure.",
+    "Resolve or review the libgit2-sys provenance difference: the reported Cargo revision's source lock selects 0.18.7+1.9.6, while the retained binary reports wrapper 0.21.0 with native libgit2 1.9.6. Matching the native version is not exact build correspondence.",
+    "Confirm exact bundled static-library composition/source and any relinking requirements.",
+    "Provide durable public HTTPS notice/source delivery alongside the approved binaries.",
+    "Complete separate security acceptance and exact release approval."
+  ],
+  "limitations": [
+    "Vendor source descriptor versions, sizes and SHA-256 hashes were checked; independent OpenPGP signature verification is not claimed.",
+    "Conservative target reachability is not a binary link graph.",
+    "The archives do not include or execute image binaries.",
+    "The source archive retains the exact tested runner source separately from the newer collection tools.",
+    "No image rebuild, publication, repository visibility change or approval mutation was performed."
+  ]
+}

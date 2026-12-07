@@ -10,6 +10,29 @@ Node runtime graph, and conservative Rust source/notice inventories.
 notice/provenance/source-delivery requirements and a bundled-client advisory.
 Do not treat the collected sidecar as a completed corresponding-source offer.
 
+## Newly assembled candidate material
+
+The successful CI candidate now has a separate notice/source material bundle;
+see [collection and review instructions](REDISTRIBUTION-MATERIAL.md) and
+[the retained bundle receipt](redistribution-material/receipt.json).
+This supersedes the earlier *collection gaps*, not the historical image review
+or the requirement for distributor approval and durable source delivery.
+
+All 168 distinct OS source-package versions were collected with descriptor
+size/SHA-256 checks. Of the earlier 27 Rust notice gaps, nine now have actual
+retained notices, 17 are outside the conservative Linux lock-graph reachability,
+and one (`fs_at`) has its pinned source and the official Apache reference text
+with an explicit missing-project-notice disclosure.
+
+The assembled material remains **for review, not an approved source offer**.
+Exact static-library composition, any relinking requirements, durable public
+delivery and security acceptance must not be inferred from successful collection.
+Seven native-client source crates and the pinned Cargo source were also retained.
+One concrete provenance difference remains: the reported Cargo revision's lock
+selects `libgit2-sys` 0.18.7+1.9.6, whereas the retained binary reports sys wrapper
+0.21.0 with native libgit2 1.9.6. Both observations are preserved; the material
+does not claim that this lock reproduces the installed binary.
+
 This is a review inventory, not a relicensing notice or a completed image SBOM.
 The wrapper's MIT license is approved. Do not publish before the owning team
 reviews all upstream obligations in the **built** image and approves the exact

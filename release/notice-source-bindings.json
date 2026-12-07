@@ -1,0 +1,12 @@
+{
+  "schema": "bugsbuddy.crate-notice-source-bindings/1",
+  "bindings": {
+    "difflib-0.4.0": {
+      "repository": "https://github.com/DimaKudosh/difflib",
+      "commit": "f035fb8e656f27119e23eca9d5b996df14f3885e",
+      "path": "",
+      "method": "Compare every packaged original file against the pinned Git tree; map Cargo.toml.orig to Cargo.toml and omit only the registry-generated Cargo.toml."
+    }
+  },
+  "limitation": "A binding is usable only after the collector verifies every original packaged file. This is not permission to use a current branch's license for unmatched sources."
+}

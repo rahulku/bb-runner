@@ -6,6 +6,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { parse } from "smol-toml";
 import assert from "node:assert/strict";
+import { isNoticePath } from "./notice-paths.mjs";
 
 const out = path.resolve(process.argv[2] || "generated-artifacts/runner-release-review");
 const lockfiles = [
@@ -60,8 +61,7 @@ await Promise.all(Array.from({ length: 6 }, async () => {
         { input: bytes, encoding: "utf8", maxBuffer: 1024 * 1024 })).package;
       const licensePath = metadata["license-file"];
       const notices = listing.filter(file => !file.endsWith("/") &&
-        (/(?:^|\/)(?:licen[sc]e|copying|copyright|notice)(?:[./_-]|$)/i.test(file) ||
-         (licensePath && file === `${id}/${licensePath}`)));
+        isNoticePath(file, licensePath && `${id}/${licensePath}`));
       const collected = [];
       for (const file of notices) {
         const text = execFileSync("tar", ["-xOzf", "-", file], { input: bytes, maxBuffer: 8 * 1024 * 1024 });
