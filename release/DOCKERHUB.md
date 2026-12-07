@@ -25,15 +25,14 @@ full image build merely to understand a missing subject.
 
 ## Selected destinations
 
-- Source repository: <https://github.com/rahulku/bb-runner> (private when checked).
+- Source repository: <https://github.com/rahulku/bb-runner> (public).
 - Docker Hub namespace: `rahulskumar`.
-- Proposed image repositories: `rahulskumar/kani-worker` and
-  `rahulskumar/cbmc-worker`; their existence/ownership has not been checked.
+- Image repositories: `rahulskumar/bb-kani-worker` and
+  `rahulskumar/bb-cbmc-worker` (created and confirmed public on Docker Hub).
 
 The namespace is recorded in the approval template, but `enabled` and all
-review flags remain false. The owner approved the initial runner-only source
-upload to the private repository. That does not authorize an image push or a
-repository visibility change.
+review flags remain false. Creating the repositories does not authorize an
+image push.
 
 ## Candidate-only run
 
@@ -88,7 +87,7 @@ Before changing any approval flags:
    image patching remains deferred by the owner's choice; no security issue is
    silently declared fixed by enabling the workflow.
 3. Select and create two **public** Docker Hub repositories under the approved
-   namespace: `kani-worker` and `cbmc-worker`. Configure immutable version tags
+   namespace: `bb-kani-worker` and `bb-cbmc-worker`. Configure immutable version tags
    where available. The workflow itself does not create repositories.
 4. Configure a GitHub environment named **`dockerhub-release`** with required
    reviewers, prevent self-review, and restrict it to approved `v*` release

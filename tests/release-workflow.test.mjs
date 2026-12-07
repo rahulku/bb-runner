@@ -11,6 +11,7 @@ test("OCI candidate exports have a name before BuildKit constructs attestation s
   assert.match(build, /--output "type=oci,tar=false,/);
   assert.match(workflow, /default: false/);
   assert.match(workflow, /\*-oci-binding-diagnostics\.json/);
+  assert.equal((workflow.match(/repository="\$NAMESPACE\/bb-\$tool-worker"/g) ?? []).length, 2);
 });
 
 test("JavaScript workflow actions are pinned to reviewed Node 24 releases", async () => {

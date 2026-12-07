@@ -220,7 +220,7 @@ jobs:
           # Preflight BOTH destinations before the first push. Fail on
           # unavailable/non-public repositories or existing version tags.
           for tool in kani cbmc; do
-            repository="$NAMESPACE/$tool-worker"
+            repository="$NAMESPACE/bb-$tool-worker"
             curl --fail --silent --show-error \
               "https://hub.docker.com/v2/repositories/$repository/" | jq -e '.is_private == false'
             status="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
@@ -228,7 +228,7 @@ jobs:
             test "$status" = "404"
           done
           for tool in kani cbmc; do
-            repository="$NAMESPACE/$tool-worker"
+            repository="$NAMESPACE/bb-$tool-worker"
             skopeo copy --all --preserve-digests \
               --authfile "$HOME/.docker/config.json" \
               --digestfile "generated-artifacts/candidate/$tool-registry-digest.txt" \
