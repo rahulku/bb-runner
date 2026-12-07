@@ -6,7 +6,7 @@ import path from "node:path";
 import os from "node:os";
 import { inspectOci } from "../scripts/release-oci.mjs";
 
-async function fixture(fn, { omitSbom = false, wrongSubject = false } = {}) {
+async function fixture(fn, { omitSbom = false, wrongSubject = false, emptySubject = false } = {}) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "runner-oci-fixture-"));
   const layout = path.join(root, "layout"), output = path.join(root, "output");
   await fs.mkdir(path.join(layout, "blobs/sha256"), { recursive: true });
@@ -21,7 +21,7 @@ async function fixture(fn, { omitSbom = false, wrongSubject = false } = {}) {
     const executable = await blob({ config, layers: [] });
     const statement = type => ({
       _type: "https://in-toto.io/Statement/v0.1", predicateType: type,
-      subject: [{ digest: { sha256: wrongSubject ? "b".repeat(64) : executable.digest.slice(7) } }],
+      subject: emptySubject ? [] : [{ digest: { sha256: wrongSubject ? "b".repeat(64) : executable.digest.slice(7) } }],
       predicate: { ownedFixture: true },
     });
     const layers = [];
@@ -49,3 +49,10 @@ test("OCI release evidence rejects tampered content-addressed metadata", () => f
   await fs.writeFile(path.join(f.layout, "blobs/sha256", f.config.digest.slice(7)), "{}");
   await assert.rejects(inspectOci(f.layout, f.output, "kani"));
 }));
+test("unnamed BuildKit exports fail with a tag hint and retain binding diagnostics", () => fixture(async f => {
+  await assert.rejects(inspectOci(f.layout, f.output, "kani"), /subject is empty.*explicit --tag/);
+  const diagnostic = JSON.parse(await fs.readFile(path.join(f.output, "kani-oci-binding-diagnostics.json")));
+  assert.equal(diagnostic.expectedManifest, f.executable.digest);
+  assert(diagnostic.bindings.every(binding => binding.subjects.length === 0));
+  await assert.rejects(fs.stat(path.join(f.output, "kani-oci-identity.json")), { code: "ENOENT" });
+}, { emptySubject: true }));

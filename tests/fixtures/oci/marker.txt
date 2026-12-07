@@ -1,0 +1,1 @@
+Owned OCI metadata fixture. Not a verifier image or native acceptance result.

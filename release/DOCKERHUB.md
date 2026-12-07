@@ -6,6 +6,23 @@ It is not a workflow for the full BugsBuddy monorepo. Preparing it does not
 create repositories, upload images, publish npm packages or change BugsBuddy's
 current image defaults.
 
+## Attestation metadata regression checks
+
+The OCI exporter must receive an explicit candidate image name (`--tag`).
+BuildKit constructs default attestation subjects from the exported image names;
+an unnamed export can produce an empty subject list even though the image and
+SBOM/provenance blobs were built successfully. The inspector intentionally
+rejects empty or mismatched subjects rather than weakening evidence binding.
+
+Ordinary GitHub checks now include a tiny owned `FROM scratch` OCI metadata
+fixture. It exercises the real exporter and strict inspector without rebuilding
+the verifier images. Its artifacts are fixture metadata, not native acceptance
+of Kani/CBMC. Full verifier candidate builds remain manual.
+
+Binding failures retain a small `*-oci-binding-diagnostics.json` record with
+the expected manifest digest and observed subjects. This avoids needing another
+full image build merely to understand a missing subject.
+
 ## Selected destinations
 
 - Source repository: <https://github.com/rahulku/bb-runner> (private when checked).

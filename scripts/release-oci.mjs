@@ -41,11 +41,20 @@ export async function inspectOci(layout, output, tool) {
   const provenance = statements.filter(s => /^https:\/\/slsa\.dev\/provenance\/v/.test(s.predicateType));
   assert.equal(sbom.length, 1, "A single embedded SPDX SBOM is required");
   assert.equal(provenance.length, 1, "A single embedded provenance statement is required");
-  for (const statement of [...sbom, ...provenance])
-    assert(statement.subject?.some(subject =>
-      subject.digest?.sha256 === runtime[0].manifest.slice(7)), "Attestation subject does not match the executable");
   await fs.mkdir(output, { recursive: true });
   const write = (suffix, value) => fs.writeFile(path.join(output, `${tool}-${suffix}.json`), JSON.stringify(value, null, 2) + "\n");
+  const bindings = [...sbom, ...provenance].map(statement => ({
+    predicateType: statement.predicateType,
+    subjects: statement.subject ?? [],
+  }));
+  await write("oci-binding-diagnostics", { expectedManifest: runtime[0].manifest, bindings });
+  for (const binding of bindings) {
+    assert(Array.isArray(binding.subjects) && binding.subjects.length > 0,
+      `Attestation subject is empty for ${binding.predicateType}; export the OCI image with an explicit --tag`);
+    assert(binding.subjects.some(subject =>
+      subject.digest?.sha256 === runtime[0].manifest.slice(7)),
+    `Attestation subject does not match the executable for ${binding.predicateType}; see ${tool}-oci-binding-diagnostics.json`);
+  }
   await write("sbom.spdx", sbom[0].predicate);
   await write("provenance", provenance[0]);
   await write("oci-identity", runtime[0]);

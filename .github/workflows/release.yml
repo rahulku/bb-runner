@@ -33,10 +33,10 @@ jobs:
       namespace: ${{ steps.policy.outputs.namespace }}
       publish: ${{ steps.policy.outputs.publish }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, Node 24
         with:
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6, Node 24
         with:
           node-version: "24"
       - name: Validate input and fail closed on incomplete publication approval
@@ -55,13 +55,13 @@ jobs:
       KANI_WORKER_IMAGE: bugsbuddy-runner-kani:candidate
       CBMC_WORKER_IMAGE: bugsbuddy-runner-cbmc:candidate
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, Node 24
         with:
           persist-credentials: false
-      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5, Node 24
         with:
           version: 10.26.1
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6, Node 24
         with:
           node-version: "24"
           cache: pnpm
@@ -81,6 +81,7 @@ jobs:
           for tool in kani cbmc; do
             docker buildx build \
               --platform linux/amd64 \
+              --tag "bugsbuddy-runner-$tool:candidate" \
               --provenance=mode=max --sbom=true \
               --label "org.opencontainers.image.revision=$GITHUB_SHA" \
               --label "org.opencontainers.image.version=$VERSION" \
@@ -138,7 +139,7 @@ jobs:
           cp release/publication-approval.json release/NOTICES.md generated-artifacts/release/
           cd generated-artifacts/release
           sha256sum -- *.tar *.json *.tap *.md *.txt > SHA256SUMS
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6, Node 24
         with:
           name: runner-candidate
           path: generated-artifacts/release/
@@ -146,7 +147,7 @@ jobs:
           compression-level: 0
           retention-days: 7
       - name: Retain small records for clean-host verification
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6, Node 24
         with:
           name: runner-candidate-records
           path: |
@@ -158,12 +159,13 @@ jobs:
           retention-days: 7
       - name: Preserve native failure diagnostics
         if: failure()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6, Node 24
         with:
           name: runner-candidate-failure
           path: |
             generated-artifacts/container-*.*
             generated-artifacts/release/*-build.json
+            generated-artifacts/release/*-oci-binding-diagnostics.json
             generated-artifacts/release/*.tap
           if-no-files-found: ignore
 
@@ -182,10 +184,10 @@ jobs:
       NAMESPACE: ${{ needs.policy.outputs.namespace }}
       VERSION: ${{ needs.policy.outputs.version }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, Node 24
         with:
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6, Node 24
         with:
           node-version: "24"
       - name: Recheck committed policy before accessing registry credentials
@@ -194,7 +196,7 @@ jobs:
           RELEASE_NAMESPACE: ${{ needs.policy.outputs.namespace }}
           RELEASE_PUBLISH: "true"
         run: node scripts/release-policy.mjs check
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7, Node 24
         with:
           name: runner-candidate
           path: generated-artifacts/candidate
@@ -237,7 +239,7 @@ jobs:
             printf '%s=%s@%s\n' "$tool" "docker.io/$repository" "$digest" >> "$GITHUB_OUTPUT"
             printf '%s@%s\n' "docker.io/$repository" "$digest" >> "$GITHUB_STEP_SUMMARY"
           done
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6, Node 24
         if: always()
         with:
           name: runner-publication-receipts
@@ -249,19 +251,19 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, Node 24
         with:
           persist-credentials: false
-      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5, Node 24
         with:
           version: 10.26.1
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6, Node 24
         with:
           node-version: "24"
           cache: pnpm
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm build
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7, Node 24
         with:
           name: runner-candidate-records
           path: generated-artifacts/candidate
@@ -289,7 +291,7 @@ jobs:
           set -euo pipefail
           pnpm test:container "$KANI_WORKER_IMAGE"
           pnpm test:local | tee generated-artifacts/published-compatibility.tap
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6, Node 24
         if: always()
         with:
           name: runner-published-acceptance

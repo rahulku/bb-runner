@@ -35,7 +35,7 @@ CLI. Setup is explicit, never part of verification or service startup. See
 | `tests/fixtures/` | Tiny owned Rust sources; no downloaded public crates |
 | `tests/container.acceptance.mjs` | Explicitly requested real-image checks |
 | `examples/check.mjs` | Account-free local use of the built library |
-| `.github/workflows/checks.yml` | Standalone CI; native job is manual opt-in, no publishing |
+| `.github/workflows/checks.yml` | Library checks and a tiny OCI metadata fixture; verifier-image job is manual opt-in, no publishing |
 | `.github/workflows/release.yml` | Manual candidate builds; publication is disabled until explicit release approval |
 | `release/` | Image identity, dependency lock and redistribution/release gates |
 
