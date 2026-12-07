@@ -1,0 +1,8 @@
+# Retain only these sanitized acceptance receipts despite the global *.log rule.
+!/build-kani.log
+!/build-cbmc.log
+!/packaged-cli-doctor.log
+!/missing-image-doctor.log
+!/scoped-manual-rust-c-cpp.log
+!/native-container-acceptance.log
+!/offline-deadline-and-policy.log

@@ -1,0 +1,17 @@
+{
+  "schema": "bugsbuddy.runner-publication-approval/1",
+  "enabled": false,
+  "version": null,
+  "namespace": "rahulskumar",
+  "sourceFingerprint": null,
+  "redistribution": {
+    "reviewed": false,
+    "noticeBundleUrl": null,
+    "correspondingSourceUrl": null
+  },
+  "security": {
+    "reviewed": false,
+    "knownLimitationsAccepted": false,
+    "reviewUrl": null
+  }
+}

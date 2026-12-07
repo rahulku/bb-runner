@@ -1,0 +1,36 @@
+{
+  "schema": "bugsbuddy.source-dependencies/1",
+  "note": "Runner direct Node dependencies only; not an image SBOM or license approval.",
+  "dependencies": [
+    {
+      "name": "@types/node",
+      "version": "25.9.5",
+      "license": "MIT"
+    },
+    {
+      "name": "esbuild",
+      "version": "0.27.3",
+      "license": "MIT"
+    },
+    {
+      "name": "fast-xml-parser",
+      "version": "5.12.0",
+      "license": "MIT"
+    },
+    {
+      "name": "smol-toml",
+      "version": "1.9.1",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "typescript",
+      "version": "5.9.3",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "zod",
+      "version": "4.5.4",
+      "license": "MIT"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "bugsbuddy.runner-image-hardening/1",
+  "recordedDate": "2026-12-06",
+  "status": "linux-candidates-validated-release-blocked",
+  "publicationApproved": false,
+  "workingLocalTagsChanged": false,
+  "macAcceptance": "pending-for-changed-images",
+  "scanner": "Trivy 0.61.1",
+  "sbomGenerator": "Syft 1.24.0",
+  "databaseUpdatedAt": "2026-12-06T18:54:25.887265023Z",
+  "databaseSha256": "731b06b2d92c103ca5c81570e995b0d1139b73ea278b94e9730506f64b0546e6",
+  "comparisonSha256": "0da29733c2af7b7d6c51fb5e5a88b6fc292fe1e4950d01740e5ae7ef6a74031e",
+  "rawEvidenceDirectory": "generated-artifacts/runner-security/reports",
+  "workers": {
+    "kani": {
+      "beforeImageId": "sha256:7b20fcb50bc9c74d4b12ba8e092f5b14df313b8dd51a5b0907dacf82e1810b38",
+      "candidateImageId": "sha256:c4a2b524390080f79ee7baae733cdb3d03ac89d1c9b03ce808546f04a8153089",
+      "sourceSha256": "f8c999ebd2aef5ff160b91a24ac0b4d58cfbb9738c9396a5e7d9d4e20eccdebe",
+      "bytesBefore": 2655985880,
+      "bytesAfter": 1577024164,
+      "before": {"CRITICAL": 231, "HIGH": 2782, "MEDIUM": 8448, "LOW": 3123, "UNKNOWN": 354},
+      "after": {"CRITICAL": 5, "HIGH": 338, "MEDIUM": 1893, "LOW": 1123, "UNKNOWN": 13},
+      "remainingOccurrencesWithFixedVersionListed": 0,
+      "scanSha256": "cd58e1371b04c84c16fd59897f1e13e1ece1e4c805dbb8f81059dc98dfa97756",
+      "spdxSha256": "9c2a1126e1be8e51a8ea96a2fe3a2b250601b9f0bc801c7fa1eb75cc9c057ab1"
+    },
+    "cbmc": {
+      "beforeImageId": "sha256:909a53c5c8fefd622ec34426008a0babd3931475e8efeab899435d020e43e3f7",
+      "candidateImageId": "sha256:fff03a1d162cf01806bc25ad3957563a0f5f16f4a3e2f6258672ea26038b0cfa",
+      "sourceSha256": "c748cd07a47ef1ea99d494dd891f60b6c1734afecf546127b9111d24a9c204a8",
+      "bytesBefore": 617020513,
+      "bytesAfter": 367393482,
+      "before": {"CRITICAL": 113, "HIGH": 1686, "MEDIUM": 3220, "LOW": 3180, "UNKNOWN": 0},
+      "after": {"CRITICAL": 30, "HIGH": 378, "MEDIUM": 1129, "LOW": 773, "UNKNOWN": 0},
+      "remainingOccurrencesWithFixedVersionListed": 0,
+      "scanSha256": "2fd26e70eb77a15e398c870ef3161053a91f3d71597b7f348577ed90eb6b7f0a",
+      "spdxSha256": "18a68a01725e38e00887c17b794e3e1f18b89d3c7ee83d2532b51ba7d991ae9c"
+    }
+  },
+  "checksPassed": {"offlineRunnerTests": 21, "compatibilitySubtests": 5, "nativeAcceptanceSubtests": 9, "componentTests": 11, "workspaceTypecheck": true},
+  "evidenceSha256": {
+    "compatibility.tap": "e655f8d440dd3a22728f496fd316c2c080169c9a9ceb80fede15ce40feb78224",
+    "acceptance.tap": "71127b659cb9fe5dbf5d788fec6b3e6837682f71c6a5a95a5f3c5ff2a0cefcac",
+    "container-evidence.json": "373b01b9a27b297509bebd49896a262dd914cb5a30e5bba427f341636b658fa3",
+    "library-tests.txt": "7bdf2dd3ed82313c124a5d37176e6fef56302eceae11e87a3961c9d67f00b689",
+    "component-tests.txt": "c70b15df08e232a2de6657d7ad5c598e87302884a6ff7bd0c39ab8baa2f9db72",
+    "typecheck.txt": "e1f5bcb944ff2bae089f03f60bd9cc5f46d86521020881c23948a22affcbd80f"
+  },
+  "suppressionsAccepted": false,
+  "riskExceptionsAccepted": false,
+  "limitations": [
+    "Package/advisory occurrence counts are not confirmed exploits.",
+    "No listed fix does not mean safe; residual advisories require applicability review.",
+    "Copied verifier, solver and compiler binaries need supplemental inventory and review.",
+    "Existing Mac acceptance does not transfer to these changed images.",
+    "Licensing, signed provenance and exact release approval remain outstanding."
+  ]
+}

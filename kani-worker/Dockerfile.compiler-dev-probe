@@ -1,0 +1,6 @@
+# Compatibility experiment only, not the production/default verification image.
+# Build the pinned ordinary worker first. Do not retag this candidate as it.
+FROM sabkaproof/kani-worker:rust-nightly-2026-08-21-kani-0.68.0
+USER root
+RUN rustup component add --toolchain nightly-2026-08-21 rustc-dev rust-src llvm-tools-preview
+USER kani

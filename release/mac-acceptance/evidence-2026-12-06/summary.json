@@ -1,0 +1,207 @@
+{
+  "schema": "bugsbuddy.apple-silicon-acceptance/1",
+  "startedAt": "2026-12-06T21:37:46.849Z",
+  "status": "passed",
+  "host": {
+    "os": "darwin",
+    "architecture": "arm64",
+    "node": "v26.13.1",
+    "macOS": "26.6",
+    "model": "Mac17,3"
+  },
+  "steps": [
+    {
+      "name": "macos-version",
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "expected": 0
+    },
+    {
+      "name": "mac-model",
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "expected": 0
+    },
+    {
+      "name": "docker-location",
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "expected": 0
+    },
+    {
+      "name": "docker-version",
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "expected": 0
+    },
+    {
+      "name": "docker-resources",
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "expected": 0
+    },
+    {
+      "name": "unpack-packaged-cli",
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "expected": 0
+    },
+    {
+      "name": "build-kani",
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "expected": 0
+    },
+    {
+      "name": "build-cbmc",
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "expected": 0
+    },
+    {
+      "name": "packaged-cli-doctor",
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "expected": 0
+    },
+    {
+      "name": "missing-image-doctor",
+      "code": 2,
+      "signal": null,
+      "timedOut": false,
+      "expected": 2
+    },
+    {
+      "name": "offline-deadline-and-policy",
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "expected": 0
+    },
+    {
+      "name": "scoped-manual-rust-c-cpp",
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "expected": 0
+    },
+    {
+      "name": "native-container-acceptance",
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "expected": 0
+    }
+  ],
+  "bundle": {
+    "schema": "bugsbuddy.private-mac-check-bundle/1",
+    "sourceRevision": "fbe5a8dac2777047d0faca5d061f920aeb34f43e",
+    "note": "Private owner acceptance snapshot including uncommitted changes; not a published or independently approved release.",
+    "cliArchive": "bugsbuddy-cli-0.1.30.tgz",
+    "cliArchiveSha256": "b6c0b369acb40c2516a66be1f4dd0f13667ca70cad785eb872793aae0ab24370",
+    "sourceFingerprint": "5f940a225607a3b23fdcec081d0a1494c6c0619d344b353bbdb7c465b99d14f3",
+    "files": {
+      "bugsbuddy-cli-0.1.30.tgz": "b6c0b369acb40c2516a66be1f4dd0f13667ca70cad785eb872793aae0ab24370",
+      "mac-docker-audit.mjs": "1500b014e5ee8f912fc2aec98260ada16cfa68665a9f80b80cb582e6be0fc190",
+      "README.md": "84c687dec858099f15b260d05a258be3e0ae966680297a1e4836a11f13ca3e90",
+      "run-mac-checks.mjs": "932b043cf6169c5b0f5a3da78e26697fb882dae6245950b8d846c4e6843225df",
+      "runner/cbmc-runner.ts": "8da3faffe187fd1dbce6f44b07b21b4ab7fc196eb4c36e2a539b3912dc7a671f",
+      "runner/cbmc-worker/Dockerfile": "edf3550eb5d79ae9a9cffb5b1bdafc234a5306e5dd00b56fabae29bfd64e3dbe",
+      "runner/cbmc-worker/entrypoint.sh": "9d1bee45bf2ec7cbf7601ca1bc3b1d8fc840f2152575142e35b9edcd97a079ea",
+      "runner/cbmc-worker/README.md": "6ea99565861a01bc3b121defccffe3b648f3305be39bef7e70c12ec50c09a59d",
+      "runner/dist/budget.js": "012c7e5dde4aece2cbeae291c9826b5f4b377ecad2af54782466e481c2565ad3",
+      "runner/dist/cbmc-runner.js": "4fe78fa7dc693749b1b7d7752d8e6afe4e014787761484b72e2a6f3875970e1e",
+      "runner/dist/cbmc-worker/Dockerfile": "edf3550eb5d79ae9a9cffb5b1bdafc234a5306e5dd00b56fabae29bfd64e3dbe",
+      "runner/dist/cbmc-worker/entrypoint.sh": "9d1bee45bf2ec7cbf7601ca1bc3b1d8fc840f2152575142e35b9edcd97a079ea",
+      "runner/dist/cbmc-worker/README.md": "6ea99565861a01bc3b121defccffe3b648f3305be39bef7e70c12ec50c09a59d",
+      "runner/dist/chunk-4KSITQXI.js": "b79e36ff1baaf5146fbb12c9fd9ea282d3f94ecf870ac3302d3f0d8d6f450aeb",
+      "runner/dist/chunk-5MSMLOFY.js": "6c7d680740f2dfffc4b79d37bf613729a70d40c58f69137a779f8039e4d8adf2",
+      "runner/dist/chunk-62U5XH5I.js": "fe51a0173dd7e783d66d6ca1c0e4e168daa8c75a9c7a53b9a07bfa55c72ac459",
+      "runner/dist/chunk-72WR3KVY.js": "17e5c51eff799a596c3689dca0e77041f14c61f3cf9ee41f1729b7939751a244",
+      "runner/dist/chunk-7M6U6UGV.js": "b74ff8ee57bd0e808fba64a137d4405eaa1b483863a27fad0142d8a489dce156",
+      "runner/dist/chunk-BRZUX5JN.js": "a5eb1d520b0ac69c1701ff60c26abdb6e1a1ef6d72658c4fdef61a19e12dab60",
+      "runner/dist/chunk-I5EUNSA4.js": "c44f47bd63f667ff8110ce69c1cb778705dac54deaf55c8e4ad7f28af0ece275",
+      "runner/dist/chunk-IOL5QQ4P.js": "f6ebf3feb6fa95148ccafc6b4a544b3df7c81e6acfcb0605259c2c42cef99b0b",
+      "runner/dist/chunk-QW7SW3JN.js": "3a6947e026419fe3c9f096f5ae0c99131e761b0dab1cc4fb7bb84decdbfeee30",
+      "runner/dist/chunk-UE4ENZKD.js": "d4969497f2ef0ad7d7ac842671a68f5e10d928c555cf2413e54d6e02ad05017b",
+      "runner/dist/chunk-VMHWYY55.js": "deceb824c583e01e3a6353246973f8e5caf5798a6c465f6293ec6612c4434d5b",
+      "runner/dist/index.js": "b87d11be833f9ff4e8231e44c2493d76490d52453833c56bc771a46b57bdd19c",
+      "runner/dist/kani-runner.js": "88d95a8fd5fe755b82ced8f7ba70a7312f1cb939345e3ec71a1ac4325befa946",
+      "runner/dist/kani-worker/Dockerfile": "5561aed667fe014d4973cc07ea91e258c0359189b5e05052758033efc3f07470",
+      "runner/dist/kani-worker/Dockerfile.compiler-dev-probe": "982189f28b7d9b642caca05186f087c6cb9355992a77a842d2cfbb99a667702f",
+      "runner/dist/kani-worker/entrypoint.sh": "2c7e696c9017909abfc2ccf34ea9440c3b5e0c3ca2028c33b5ed957e5f6f2fc7",
+      "runner/dist/kani-worker/README.md": "51d8cd11924cf24cb817a2df36372cf5eed2bf83e184374fb041eca34b690be2",
+      "runner/dist/platform.js": "eb2697f60fd2e0d6ff76b3aabddf745425f334917a0925206d75ddbe54eea434",
+      "runner/dist/prepare-rust.js": "778e53ee021fa4c851f23a5c6323dcdd59771e52836bcd83caf055d25e98aee1",
+      "runner/dist/runtime.js": "b1908a76b879f04a5c9a656d4fc9e5eb966bc58b293e5b4c8f73521d54fd9ea2",
+      "runner/dist/worker-config.js": "bab352920fe9fef09ab113afa80c414aa68243921f53ea6fc5e22c1721961c36",
+      "runner/kani-runner.ts": "981ab36480e59078a8edce7352db9c3d2c77dbec4e352af8d5a23ecf790913ff",
+      "runner/kani-worker/Dockerfile": "5561aed667fe014d4973cc07ea91e258c0359189b5e05052758033efc3f07470",
+      "runner/kani-worker/Dockerfile.compiler-dev-probe": "982189f28b7d9b642caca05186f087c6cb9355992a77a842d2cfbb99a667702f",
+      "runner/kani-worker/entrypoint.sh": "2c7e696c9017909abfc2ccf34ea9440c3b5e0c3ca2028c33b5ed957e5f6f2fc7",
+      "runner/kani-worker/README.md": "51d8cd11924cf24cb817a2df36372cf5eed2bf83e184374fb041eca34b690be2",
+      "runner/package.json": "a90fc33418afa2b9cbf4768524b021135b965ecdf993457505bfae3ac44a8428",
+      "runner/release/image-release.json": "f1f33e2592a6760091f163f9b6dfdc8a716d294225ec88aeb22408aed9c9a077",
+      "runner/scripts/test-container.mjs": "4244c2d787ea0d29422f1a4d0b20a0ca9e0b26b5cee3451ce3b92adf8f3b1f6a",
+      "runner/tests/container.acceptance.mjs": "3591d66d8baa4b346fc92366f71fc051d24cb8a6e5af22869b20c6be1733124c",
+      "runner/tests/fixtures/bug/Cargo.toml": "fc06f1745d0c116024a1f2c85066692c707aa0fead132ab7813b508cbba92ee2",
+      "runner/tests/fixtures/bug/src/lib.rs": "8fb4cc9ae4b1b8ac0abe0a355a5403ad21ba2fb8dec62677ddc4a96a0561f2d6",
+      "runner/tests/fixtures/compile-error/Cargo.toml": "e1fd49f6b80b44b2ab1f2bf80f838a1bdc4c8008a68ca2cc8d34e2c16cafa46b",
+      "runner/tests/fixtures/compile-error/src/lib.rs": "6b61c136574bfb2d1fa8fe59ab3da54776ac4c76c98e4c7b6e38dbc3410e7a14",
+      "runner/tests/fixtures/safe/Cargo.toml": "7595ae34afd18f3d5def1f503fcbf6614e79d97393acb9ef0b3d63416c529a9f",
+      "runner/tests/fixtures/safe/src/lib.rs": "f2f3f9148dcd4fdadb3769c6f29044f05269dae747fcea8573f0a43d5c4949cb",
+      "runner/tests/library.test.mjs": "b94bcc25a7723c902815ed565404b131a33c1215baeac69f231ba07d309f64e2",
+      "runner/tests/local-compatibility.mjs": "de6560c929de56fceb2fbfb117a3e779270aae3238d5d1d55210b73e93f521da",
+      "runner/tests/local-images.test.mjs": "1ad7a97a8d5512a4b473480cb42b3fa1f497a871e20c5dc0fe30d67a53bfafcc"
+    }
+  },
+  "docker": {
+    "os": "linux",
+    "architecture": "arm64",
+    "version": "29.9.3",
+    "resources": {
+      "cpus": 10,
+      "memoryBytes": 8319438848
+    }
+  },
+  "images": [
+    {
+      "tool": "kani",
+      "tag": "bugsbuddy/kani-worker:mac-acceptance-5f940a225607",
+      "available": true,
+      "imageId": "sha256:4def73d3c02236ae28dfce4e7f1d22cc5452760c4bf9d9d7fc04b520b39dd207",
+      "sourceSha256": "f1977a62a6addf508d2e35ddec19d1ffd5bc5331fe8520bcff689c3e7935189d",
+      "platform": "linux/amd64",
+      "error": null,
+      "runtimeReady": true,
+      "versionOutput": "Kani Rust Verifier 0.68.0 (cargo plugin)\nCBMC 6.11.0"
+    },
+    {
+      "tool": "cbmc",
+      "tag": "bugsbuddy/cbmc-worker:mac-acceptance-5f940a225607",
+      "available": true,
+      "imageId": "sha256:c8bd5198684daf3d49cf20d3ce6509e5e343d17f1f0f594005037bce76a6aeb7",
+      "sourceSha256": "13c7697c395f3ce12cbcd5cbe602b15049dbd80b5743e1cf1105dabe52f0b526",
+      "platform": "linux/amd64",
+      "error": null,
+      "runtimeReady": true,
+      "versionOutput": "6.10.0 (n/a)"
+    }
+  ],
+  "isolation": {
+    "explicitBuilds": 2,
+    "runCommands": 16,
+    "implicitPulls": false,
+    "networkDuringChecks": false
+  },
+  "finishedAt": "2026-12-06T21:38:51.277Z"
+}

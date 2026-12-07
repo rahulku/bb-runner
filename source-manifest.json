@@ -1,0 +1,11 @@
+{
+  "schema": "bugsbuddy.component-export/1",
+  "sourceRevision": "e4ced59c00c5701f3134babff7905411d2bc32cf",
+  "workingTree": "Includes uncommitted extraction; this is not a signed release or image provenance attestation.",
+  "imageSourceSha256": {
+    "Dockerfile": "3ab808b3d3f9fcfc1587c0445431f5e0ad298d68ecb90324a4b49ecf8b9790ab",
+    "entrypoint.sh": "2c7e696c9017909abfc2ccf34ea9440c3b5e0c3ca2028c33b5ed957e5f6f2fc7"
+  },
+  "publication": "blocked-pending-destination-third-party-review-and-release-approval",
+  "runnerLicense": "MIT"
+}

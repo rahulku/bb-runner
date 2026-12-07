@@ -1,0 +1,1451 @@
+{
+  "schema": "bugsbuddy.copied-payload-inventory/1",
+  "components": [
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/bin/cbmc",
+      "sha256": "01ae2ae74a9dc5673631e42256f780393081650f4a22d6f4220566c0deb1643a"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/bin/goto-analyzer",
+      "sha256": "1086e4a638070edff88a89222410353e4292d4c965e81af242b85f1939c42e1e"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/bin/goto-cc",
+      "sha256": "8e58405a2a1c7ec56db52d955cdd0f54a5cca1be09dfdd4f754ea72d111b8215"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/bin/goto-instrument",
+      "sha256": "3b4ac9c5d41f72db7c455d45f9f7de5dc7240d3b020a1c68a6b210ad435d4c0c"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/bin/kani-compiler",
+      "sha256": "d627c15f3e46f2ffd95a08a2e16e0c1d7dbbe1cb7ee9c05d69a8bd14a4336b71"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/bin/kani-cov",
+      "sha256": "635bb17e2077d7eddf81c4e71643c8582e557a65d81a3f8b163bf8ae44ac6598"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/bin/kani-driver",
+      "sha256": "a0f84272664e45a6b9f1ad7671c2e20aa4523676fb57f5310c18b0a359278a6d"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/bin/kissat",
+      "sha256": "53e430eed32027184b787e1450672e6ac40b3b806c13e1c3ea272232098fecab"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/libkani.rlib",
+      "sha256": "297e81a3ccfb1ac289e53e911eda8fe7e6231062ff6c5662875b354dc42450ea"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/libkani_core-47948813a3681a94.rlib",
+      "sha256": "68c271bd1992d925936f5ec495e56ab0050fdea4d5692288268da79c315274ed"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/libkani_macros.so",
+      "sha256": "5fa698d4c2dcf749e7ebf8cc124590e55b14461ed31a5c871d6b5685459cc67e"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/libstd.rlib",
+      "sha256": "70cbfde228b09561e23315ac254a463efb6bc7f206f51595bae622d896ccc211"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libaddr2line-d0fd1f27f215e8f6.rlib",
+      "sha256": "3892e9b0832df1c02a28b9bbd18f025c11c7701a364112859a5d260993f97afa"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libadler2-52a55e88f3f2da9f.rlib",
+      "sha256": "ccea9ae383c9a1374eda22039f3fcd026a3091afbf4f074c3984efe256765f35"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/liballoc-4c5e29bee490bff8.rlib",
+      "sha256": "145eaa5d9b2e392f030a6a37794c3334cc5df8979d97e8c79636d995f3fec7cb"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libcfg_if-78012f0d32b8b438.rlib",
+      "sha256": "6c28a163b7890dd454cc987b51881b339586018b118c7e6a8ecf5f6ae63e384d"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libcompiler_builtins-5182fb36d65c607a.rlib",
+      "sha256": "a03ae62476b5e6e5eee34042576b4e84613581893eb87201272444e9e122a847"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libcore-8e75218055a4771a.rlib",
+      "sha256": "72b277eb3f3bf311762c060b9b55d78130e72ccd2da2994c2b4ed9f9a74cd281"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libgetopts-6862b7e04a65e6a0.rlib",
+      "sha256": "fcff6a6f17b1bd5f216cfe9d9d5aa8f7d108b3ae2390488642efeb864b60b6e0"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libgimli-d5f7ae8b9dcc46c1.rlib",
+      "sha256": "f1553c2199885b6d946f81084a1398841fa56fa45d8b6e8af0047e377200821f"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libhashbrown-15bfbeb329ac4218.rlib",
+      "sha256": "929c699ebebc03fc0fbf654c6e6c8d2c6a648c048d0a8378020087204453be32"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libheck-b564d0486ea61403.rlib",
+      "sha256": "39ca63951dd23537536c509821dc88771222ad4521ecfaec0efa1b4c1c6d2d4f"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/liblibc-31d96d129380b17b.rlib",
+      "sha256": "509df2e113f01e6b65a610db508926f7ba993f2d36f9d54d01a509afa880eafb"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libmemchr-3fed2ffc932fa9f7.rlib",
+      "sha256": "743f4f41d6b72486480b5ade3a8dbc4c75f86a291c65c678e192d9e45c1850ad"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libminiz_oxide-dbbcfcfcdc525eac.rlib",
+      "sha256": "0c561ee84e2ed032983a1087128a2fc9e1f984648e086c052744f118d9068a96"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libobject-aa7b658e04386409.rlib",
+      "sha256": "eea890b01a3e2d8f91ea7f4122c8ea891acff6402518f26766d40b1ccd89bb87"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libpanic_abort-8fb4789a2abb2d82.rlib",
+      "sha256": "4c4f8eea494e13788d5fe4fe5743ab4771e302596a9febcc71e0ddc7296d5eb4"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libpanic_unwind-5e80a37984e578db.rlib",
+      "sha256": "22e3a1d87be83f3b7ee77d7dd4f16c733acc7847250f358124452900f1b562b4"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libproc_macro-49170857109ef347.rlib",
+      "sha256": "456eca8def70979f31baca3f2ed97c1cf7c4d4adf35a3ced0547fe53a435bf60"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libproc_macro2-751711f3e60db02e.rlib",
+      "sha256": "4c35c8095739c6b35a46e7f6661e14cc7db7a6e2cd5e3e73a8acfb980b264c47"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libproc_macro2_diagnostics-a1a2c583ce9b6c7f.rlib",
+      "sha256": "f012f7d02f4cacb9a776b1af08cb2717402a08ddfcbaf0925fbf388b77ae9f01"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libquote-88f45a579b178927.rlib",
+      "sha256": "ae5f78d0d202c06b0e13206d1e553f62eb02f24a4f823491b616a51ef8b54bbe"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_demangle-274f1282c368e804.rlib",
+      "sha256": "b327f3047adbcc8beeb65d9692046013771116c94f8cd97c8f087c38f0d552d3"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_literal_escaper-31f8795bbbedd510.rlib",
+      "sha256": "8fc995a5cc00b0b57cebcd60b8c5a61f8d07ef0eca6087be1db1a379287d235c"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_std_workspace_alloc-249d0d9fb763b7e7.rlib",
+      "sha256": "06190b61eb8d09f88d60d5acac528fd1620c8a198fa72dc298d8059a40f1137a"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_std_workspace_core-954d47fafe9dbfe7.rlib",
+      "sha256": "7a99f766f524b8af64524250cc06d1a90cf45dd633bd14722e0516f85770bf77"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_std_workspace_std-7406d10e58380fa2.rlib",
+      "sha256": "4d0b7684a66d4c8ab02857251abde1bb8cfd85b5b796630f4ab6b22e5e70440a"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libstd-71372c34d5050188.rlib",
+      "sha256": "fa9a094e1bf9cbab275ed58b847842cefb55d36ef4de87a4e63cdab1067c323a"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libstd_detect-96dbaaaa423fc346.rlib",
+      "sha256": "e12b02b160583e29970bae3190c81817a198fdb1b0bde912bb73db47660d1fe6"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libstrum-b8798cef98c1d67e.rlib",
+      "sha256": "096edd36b192a5933636905ba58d00fb00a05c47c5e0ee69f611944cd56cef4a"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libstrum_macros-34d48476a32fab07.so",
+      "sha256": "5b23c3762b5f9e364d6525e8902b18d2883fc10b3b2c19c2eb3cda2d16d1a595"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libsyn-4609cc001801a1d3.rlib",
+      "sha256": "6bf45627309cb33e1337067904b558181c5f3c4b89f78ed3076447a2b303b388"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libtest-aedeb6ba5bc75db5.rlib",
+      "sha256": "a68c49bb9735aadf839878a40135198559f3d6a14bc6eda1c5348c29b76ce5c0"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libunicode_ident-9a6188327dfb93b8.rlib",
+      "sha256": "30c9566b9e54632a4e164310b9b75a2696f9badf32c9c53d9e8840dc26d75275"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libunwind-326b2c3b74173ded.rlib",
+      "sha256": "ec85341015947badc86898b671a2aad84c69d493cee686d9fafa6d6ffd97ef2c"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libversion_check-92a0a33946ccc8cb.rlib",
+      "sha256": "79075ec825d768946bc473a70302909e59c270a8f699a9e33c9021f11d8f5770"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani/Cargo.toml",
+      "sha256": "0063f1fc6ce5c5ad0f6489ef5798f769e47d41c8b18a879478ecf3ed04da3f66"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani/build.rs",
+      "sha256": "18546973123e631383a338012ff171ac41b9d005d252355ba93383ca2e4fd8ab"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani/kani_lib.c",
+      "sha256": "4a3c653c5cf540de061dc6044b85cad196b1321119f936621e692e13a88cd6b6"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani/src/arbitrary.rs",
+      "sha256": "ecd72d266befa076e73c9756f7cbcc2de8860acaea628b144a82fe726daa3f00"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani/src/bounded_arbitrary.rs",
+      "sha256": "69115f8327782f9aea02abb20ad9f42adbe5c631eacef9b82d47d9bd596334c8"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani/src/concrete_playback.rs",
+      "sha256": "26d6332001525cb728509a2d2804edba5841800a469dafe1b1fc7bccd088b9da"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani/src/contracts.rs",
+      "sha256": "05b329fa34923824ffe0f6e488a61bf06ff6bf99d2a0be990f951d50a1dc38ac"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani/src/futures.rs",
+      "sha256": "d44107d0f6034da5923fcde1ccb0ed8e4ea30342b62b9bd3881462672fa6df78"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani/src/iter.rs",
+      "sha256": "c49b3ce607824ca0886f5148eebca766c93d61dafaca1b1192f9d1f7ed2119d0"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani/src/lib.rs",
+      "sha256": "1ab8bd42401d675f254c123ce1caab68055cc8b1bf3147e8bd53d9423cfd5e57"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani/src/models/mod.rs",
+      "sha256": "561c90b3d29211d6594c5862cac58e36bc54dd8d55dcc7d128e8ba8cdce0b862"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani/src/shadow.rs",
+      "sha256": "a3e9fe9fa8b844ae05ab51d03a391c178016e7fa3d33b8d4a458647eae97fe65"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani/src/tuple.rs",
+      "sha256": "9a3adf6d0b7ea79314c0e59d1b528842f5480440b95971666cc7a0736808d8fa"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani/src/vec.rs",
+      "sha256": "ecd0454090ea8f9861c821a7f216d827a269bac7215c4b555493774f4e6df467"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani_macros/Cargo.toml",
+      "sha256": "788dba9e7dfe46f8d70b6b902978a8f2ae711aa9cc8fb3116775514cf5ada960"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani_macros/build.rs",
+      "sha256": "5ab93eafbf57b56c13767247a46a86b4ec33cdd2bdba33946e10830220141dcb"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani_macros/src/derive.rs",
+      "sha256": "b03700170a1e5e828cfa7f62da8b5b76b7315eb2ffc702ae6a1aa9963c6611b2"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani_macros/src/derive_bounded.rs",
+      "sha256": "e4d0f4d49686c1dadb6cff4541e62ec7c1b8d815ee44cc078835eb9a131f81ce"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani_macros/src/lib.rs",
+      "sha256": "64bf7f7b727ce0dbfee5a44c3d5b9adb21550630b7df64ec4fffa9f92aee314c"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani_macros/src/sysroot/contracts/assert.rs",
+      "sha256": "ec6480d46c29038b58cdac5d96ef962bd004e2d4fd16be6b9b64ee143f9cd5b4"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani_macros/src/sysroot/contracts/bootstrap.rs",
+      "sha256": "889e33d011fda102a6fa592c5036f55dd6cbe054ea452429617152280b1c2f36"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani_macros/src/sysroot/contracts/check.rs",
+      "sha256": "cc1d0acf1c3dedee65115dc3e3782823ab166c0e0cd69ee6d7c323558c58774d"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani_macros/src/sysroot/contracts/helpers.rs",
+      "sha256": "710d7ef9ca4ca6e2fc277a56d3f1f1b1008ae7162eaf7d8f3fc0c1826810fd30"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani_macros/src/sysroot/contracts/initialize.rs",
+      "sha256": "779daea7ed44cc9f2bd2a1d626a34fd079cc50a6db5e9e880c8b2515b60bae3e"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani_macros/src/sysroot/contracts/mod.rs",
+      "sha256": "9de47903182872b43dde84ea024e6c9520a45e273c38288e66d7d30ae4f7307f"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani_macros/src/sysroot/contracts/replace.rs",
+      "sha256": "b7edf855b4f98d92fa507d7f9602811b689e6183fe9cee63eec167168ab85da8"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani_macros/src/sysroot/contracts/shared.rs",
+      "sha256": "a8df9244d86742adaf1bdfd991d1b6882962a6797b764d6824306f02024360e7"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/kani_macros/src/sysroot/loop_contracts/mod.rs",
+      "sha256": "3de7e01ffe75da48b5aabb32ae537100162c57e72a66ef867594e06fd4018ce8"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/std/Cargo.toml",
+      "sha256": "5f6b75e863d33d258f9b28beb85fe0a51665a80ece20e566667a15cfeaf3abb6"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/std/src/lib.rs",
+      "sha256": "3cd5256bf7e361323a06eed0dba19330376d514ff98b43ea236690d93b5b2c29"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/library/std/src/process.rs",
+      "sha256": "366282f235e1eaf12b144165e45cdbaabaa9d1cb7267643f740c8703fc102e1d"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/license-notes.txt",
+      "sha256": "cc498c984467d903297d661913abd73d799f89b1f982b1aecbb0f598db673198"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/no_core/lib/libkani_core.rlib",
+      "sha256": "6ed43bad8940c995f76fd2ad8209d751d01978c62f5d5b8deeb865d218a1e5f6"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/no_core/lib/libkani_macros.so",
+      "sha256": "bbc29137dd555ed29571cfae1704e2e4017c78329d7cec561c48e0132ace27f1"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/libkani.rlib",
+      "sha256": "e30f1500c40379de2d6007e329c42ff7a9cc9865b274061a2b25e9ee597e6e7b"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/libkani_core-03a4ee668ce1f9e3.rlib",
+      "sha256": "c4df85277330700312782475e0483a46134e3342cdfc96f4826d81f4c73ebb0d"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/libkani_macros.so",
+      "sha256": "5fa698d4c2dcf749e7ebf8cc124590e55b14461ed31a5c871d6b5685459cc67e"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/libstd.rlib",
+      "sha256": "72d387d266206c1130e2fa3032aca05167d215c2c3b49b0aed7d8bd6f4248c70"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/libaddr2line-74ce2da122e9dfb0.rlib",
+      "sha256": "29325ddbc03c41b6e51d0134dd5221bdf3a21bb511004db2508476d8a2142bf1"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/libadler2-c027d64d594dd7d2.rlib",
+      "sha256": "2dc0ccb28fb26cc65f29a0626b256d99fc95225dc6c2308c5b82bafc87f14fe8"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/liballoc-608b5a56abfc8b70.rlib",
+      "sha256": "0d566684723d2f0407e5132404fcbb67ed06ca1bea6de4b0cb03fd17bbe92f7d"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/libcfg_if-7f6bc2a9cd8cad9b.rlib",
+      "sha256": "f9f52b7298d319434107842894a11d8eb355b10d3845b2d80ae140c64b96a7b2"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/libcompiler_builtins-c4de064a9f8355cb.rlib",
+      "sha256": "b286369a15d1316c28b4698f997f8bd7a35208306ee2c0726a6ae3d9b6a289a0"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/libcore-cdaf473363b8cc9b.rlib",
+      "sha256": "d822665d6a0e0166d6106b987bf54cd785f749b193e01e4a6154e3020799e95d"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/libgetopts-510015712d1144c2.rlib",
+      "sha256": "aed36b6d8c7bb0139fd0d8f9a9465cc0f5c2b643c59a77beb52e3e482e8a27bc"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/libgimli-ddc4fcae3a51acdc.rlib",
+      "sha256": "79412ef57693a11d034be3a128fb20e307c7cbc785f9b9732ed250b396b1b491"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/libhashbrown-554ca2a729311476.rlib",
+      "sha256": "b35a7f747f704fcd715e7f81e30453df335fcd7057f3cbcfbac3c7b98be273cb"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/libheck-b564d0486ea61403.rlib",
+      "sha256": "39ca63951dd23537536c509821dc88771222ad4521ecfaec0efa1b4c1c6d2d4f"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/liblibc-068e9c3121dcbdb2.rlib",
+      "sha256": "7505cdc155dcf18a522faf75c6a5f2f4e99b51fbdaf2c8ee17ff92d8407a86ba"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/libmemchr-6a7838e03139a615.rlib",
+      "sha256": "3aa058d062ffa8d1e757f4ad3b751cd797512b1ab2401d96c77d70e9c5eee38c"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/libminiz_oxide-361d9b1b22c51e8a.rlib",
+      "sha256": "4f6ebaa825452cc0104ac356a521f15b5f8f7d02dc3619e5aafaee4da52ce386"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/libobject-695d89397f82d296.rlib",
+      "sha256": "a83f4b129486a5afd4ac0ecabd0e76267a4f562eb4a21c9d6ec5732c0bcf398d"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/libpanic_abort-cd2c6b6e8c3edccf.rlib",
+      "sha256": "3ef70178cd95dde85ce39bd2e5fbeca4e47436d04b754cd4fbbb062ee9008486"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/libpanic_unwind-6a0a55c356954cf3.rlib",
+      "sha256": "69eaa9781d7b1ce7a35c3605d4d3d7e809f1c4e9bc819daf0d1a7f8f457586ad"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/libproc_macro-e437f8cb778fd09a.rlib",
+      "sha256": "864902a91a5e8e70b7afd35a41f1b3d95570c853cb32a7ea0fa8c6b450295d8f"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/libproc_macro2-751711f3e60db02e.rlib",
+      "sha256": "4c35c8095739c6b35a46e7f6661e14cc7db7a6e2cd5e3e73a8acfb980b264c47"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/libproc_macro2_diagnostics-a1a2c583ce9b6c7f.rlib",
+      "sha256": "f012f7d02f4cacb9a776b1af08cb2717402a08ddfcbaf0925fbf388b77ae9f01"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/libquote-88f45a579b178927.rlib",
+      "sha256": "ae5f78d0d202c06b0e13206d1e553f62eb02f24a4f823491b616a51ef8b54bbe"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_demangle-ba556f9e8986d5c1.rlib",
+      "sha256": "f4c95a030236a28696a80cd116534ba31d95d9a2869907637c177288966ed200"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_literal_escaper-74c2f66ef67078cd.rlib",
+      "sha256": "25698d1001c7a34f8d73c24b1e335083b659fc8bd46150da534e4ab3e57e5864"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_std_workspace_alloc-d97f930f19c49a97.rlib",
+      "sha256": "78fa5d5da6f61af173dc2156aaa3b9b4e3242aab402489e72d24db7cd225a8b3"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_std_workspace_core-c3159e3204bbd37a.rlib",
+      "sha256": "fa71de7e8ff9a1f86b852415dd281b83c44ac26eafe9358c9fad8905d501d380"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_std_workspace_std-af73d69762682809.rlib",
+      "sha256": "4874eff880cc8dcb089671fe71cd84d4b52a0cba3da82627cfbb2a1a7303d063"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/libstd-120433d162678dd0.rlib",
+      "sha256": "66caf0a3516656b23a4a6ac74b4c0101eba8b524e2ed187358107a9c3e32bf75"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/libstd_detect-11afb1b38b3493db.rlib",
+      "sha256": "2f4da2fb91b83cd2f25b0b80c8648fd7adc43e34730a0bb10716467d2b745965"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/libstrum-b8798cef98c1d67e.rlib",
+      "sha256": "096edd36b192a5933636905ba58d00fb00a05c47c5e0ee69f611944cd56cef4a"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/libstrum_macros-34d48476a32fab07.so",
+      "sha256": "5b23c3762b5f9e364d6525e8902b18d2883fc10b3b2c19c2eb3cda2d16d1a595"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/libsyn-4609cc001801a1d3.rlib",
+      "sha256": "6bf45627309cb33e1337067904b558181c5f3c4b89f78ed3076447a2b303b388"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/libtest-12e0fff1151d011d.rlib",
+      "sha256": "f96e1ffe9b5f29cf32f8fc0be41e5f33653a4ee1de08da3180a0e59ebe025ec6"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/libunicode_ident-9a6188327dfb93b8.rlib",
+      "sha256": "30c9566b9e54632a4e164310b9b75a2696f9badf32c9c53d9e8840dc26d75275"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/libunwind-153cfdc3f1b6d718.rlib",
+      "sha256": "fa44468240f2ec05f9fd0a8f0ebbbf51942d4c668775b6cca054c5f898250af4"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/playback/lib/rustlib/x86_64-unknown-linux-gnu/lib/libversion_check-92a0a33946ccc8cb.rlib",
+      "sha256": "79075ec825d768946bc473a70302909e59c270a8f699a9e33c9021f11d8f5770"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/rust-toolchain-version",
+      "sha256": "a5bac1f291b25c5c48cbc99b2ee4720fb2ef8f2bbcba3b13d6ed652cf07f9ec8"
+    },
+    {
+      "tool": "kani",
+      "path": "/home/kani/.kani/kani-0.68.0/rustc-version",
+      "sha256": "b700111259f7c03ab98b99a385e21da72557570d71349645a4b5ae445da8dc55"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/settings.toml",
+      "sha256": "2cdd028e314d8dfa20f5b948916b5f74c09644b6a0a1193bb1f79b4315e45038"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/bin/cargo",
+      "sha256": "1a250b85e3f34609580bbfe63144bf5da20af95202c0d6c62a386c967887ad89"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/bin/rust-gdb",
+      "sha256": "7054a508ece38b5bb81860e8ddbcd62021fab6432026789970ebbba8b84f6163"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/bin/rust-gdbgui",
+      "sha256": "bc60613775a098e59b49fa4584cea73631697fe1456c44284c337d6700340315"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/bin/rust-lldb",
+      "sha256": "f9c40edb1b5943ce8dc18d1d1e9fc62e49486a0229bf655affee52e968c19168"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/bin/rustc",
+      "sha256": "d28cb0e099f1c7fe85910e03eaea7b04cdcb0ce88b393acd17cfa9e849fda820"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/bin/rustdoc",
+      "sha256": "b0f8dccf56dd714a8bf3d53ba04275e13f4c7d8f9f72e0153fa6f2d26c422fd7"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/etc/bash_completion.d/cargo",
+      "sha256": "5f88be4aa33639147f33999125db6f625a84d70788dffe4adc2b80b7158bc4b4"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/etc/target-spec-json-schema.json",
+      "sha256": "7ee855fe4db0f10ee4aa31e20aafa47f47c0a0e499022c7474d9d349d0b91fdd"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/libLLVM-23-rust-1.100.0-nightly.so",
+      "sha256": "70182933d0533141c72d841d839cefc914d057e9c70cf1d13560c9e2f4ef83af"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/libLLVM.so.23.1-rust-1.100.0-nightly",
+      "sha256": "559bc1644a9b1124bf62bf11cb022c8c385cb53dc940893a8a87b44241f9a77d"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/librustc_driver-59857489213b2a36.so",
+      "sha256": "0ab10e6e23ed79606192f324d19a3b841f50934f7091d465ee39785d7a4dfc3c"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/components",
+      "sha256": "a13769c18a7a74ea492ab633b644d6c238ae81e536d30d3f168eddb57e86000e"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/etc/gdb_load_rust_pretty_printers.py",
+      "sha256": "a32e7857651bc7ed7c52dfc71131cbbea01a5cd1886399876032c4de60fa4886"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/etc/gdb_lookup.py",
+      "sha256": "e0b68235a6c2874ef24922e2cd903baf91b258b9590a60ab8779b989d84927ae"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/etc/gdb_providers.py",
+      "sha256": "cb65879ac99f0b654035e3d8ba7504608c00f428db495dad517876a6f9b05034"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/etc/gdb_trim_paths.py",
+      "sha256": "0174a08251c913aa8ed885626678d3aed5a66b9e57eab15ea907759d40b45c51"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/etc/lldb_lookup.py",
+      "sha256": "183b7ad0118b2f27e713dfaf4052908ddc6bd50544e724725112d1ae4291fa4b"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/etc/lldb_providers.py",
+      "sha256": "1ed7666b3afd68f0799a98efa9b22ac061d62f776c3c84b6204e8e867c294b50"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/etc/lldb_trim_paths.py",
+      "sha256": "e4894cdc0dfa15b07e8ae36b6849bd3cbfc490d8f2f8208a2e7e68eb77a47ace"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/etc/rust_types.py",
+      "sha256": "e1bb4a46461b943999c9e2346c71808168a982cbf812587622d9c807f32d5bb5"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/manifest-cargo-x86_64-unknown-linux-gnu",
+      "sha256": "5b2160ec3635b8c8f3129f12cbeee078d55d882f9362313e56e9fd484febe8ba"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/manifest-rust-std-x86_64-unknown-linux-gnu",
+      "sha256": "23e5e3c3665dcac6fc5e086b307095587deb21083a3eb7ac37fcaa1b9f8bec60"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/manifest-rustc-x86_64-unknown-linux-gnu",
+      "sha256": "71de81fc97ddcd890cbec2771acd833d902e8417cb3934df48529428cf3bad43"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/multirust-channel-manifest.toml",
+      "sha256": "daa7947c0e440d900bb7c21a8a1faa1e5e17cc2e47a65d3d53d2a60217d83b1f"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/multirust-config.toml",
+      "sha256": "6f233d981acb122ba6e279a60542f090ca1724f45a770f69370bc01e3658edab"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/rust-installer-version",
+      "sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld",
+      "sha256": "fbecb586873aef9f37419d0592639818da5b62edd01776b4f9fa997d6bac96e3"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld64.lld",
+      "sha256": "fbecb586873aef9f37419d0592639818da5b62edd01776b4f9fa997d6bac96e3"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/lld-link",
+      "sha256": "fbecb586873aef9f37419d0592639818da5b62edd01776b4f9fa997d6bac96e3"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/wasm-ld",
+      "sha256": "fbecb586873aef9f37419d0592639818da5b62edd01776b4f9fa997d6bac96e3"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+      "sha256": "788edd2718505b6a5698927af48d899e511d1717267eb825c7144faf263ded5b"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-objcopy",
+      "sha256": "ca8a64fbde16d0b760245fe903da2abef1edcff501dc48f9f57fe70ee7173845"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/wasm-component-ld",
+      "sha256": "b8fe1ef5d34cdc6fafe0b55a6fdf1e60d4e9b5c99e0b0aa7a78a8eb9a48f2f16"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libaddr2line-66f66419b7d98910.rlib",
+      "sha256": "a965397ab03a66ba5294780e0828ec54a1adc487b86370305412c2112213aa7c"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libaddr2line-66f66419b7d98910.rmeta",
+      "sha256": "0c4a37fc05acfee9a5be1536d170341868f7f473e9e841e5092590bbb3080b5d"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libadler2-e06d75150e66ad82.rlib",
+      "sha256": "4a9cd862f6465cf2b8936361e4c61c4d3c1048d9cbf05689f46f78af6fa9f17c"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libadler2-e06d75150e66ad82.rmeta",
+      "sha256": "83ac540f5acfc1abb430348cb6c117e6cea638685c32f002527675526cdc5582"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/liballoc-96321d5fcf697dce.rlib",
+      "sha256": "465cb277b0627dede343fb1f5b8708c7b6a11cbc3e72cb9780a90d406d2a8719"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/liballoc-96321d5fcf697dce.rmeta",
+      "sha256": "9f4adc1b1e74d7fe67dc4deccc555aa532ecc4d604bd5ba652c216f027bad077"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libcfg_if-e838b526d9356ba6.rlib",
+      "sha256": "f82e74eeb603673c79efc316077f86875a057b31ad99abb84a41be30b2ea2aaa"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libcfg_if-e838b526d9356ba6.rmeta",
+      "sha256": "a2dc8c43d9e653801a0c0eb8b1e41d9c27ed58d8372ff39d25413380bb00f986"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libcompiler_builtins-d3303e697a8fb7ca.rlib",
+      "sha256": "22e51717f148e46b4d5b9e6b2200805591176852a45e97be56fd8de36e401d5a"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libcompiler_builtins-d3303e697a8fb7ca.rmeta",
+      "sha256": "735b228de1696cb0201d622ca146e9da54b0a33b503ec6e2ffca67c592b62979"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libcore-14b0ed2240a5ee9c.rlib",
+      "sha256": "3814827d12a0fa8954f7c307e4bbeee53b6feb2015a4d9e545693a2012c611bc"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libcore-14b0ed2240a5ee9c.rmeta",
+      "sha256": "1dc9f43c30bc28c3a951c904575e9ebfabe567cd4d5843be7423b04884897db3"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libgetopts-e71aef24fb8a8b7e.rlib",
+      "sha256": "60e798bf6842fbc711b14290485cce2579eaed0f7dea320dc1cfbb6bf221d413"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libgetopts-e71aef24fb8a8b7e.rmeta",
+      "sha256": "0e3a685c2a0ffcb18fc899ca5e8bf92a84a8278697a5f30ceab05e676710ffad"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libgimli-54ec1c98410037ab.rlib",
+      "sha256": "4fbd8e57308c3866f2b8d721f2e861d660b8f22da9ed93eb5ce2fa21492f2027"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libgimli-54ec1c98410037ab.rmeta",
+      "sha256": "96f815a28bd9f74dddb437eda1dc4f112a86b5c963b32768dd1209d9466da2f5"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libhashbrown-0d68279a0556a14a.rlib",
+      "sha256": "a7f5e88151b19b1c31e40032fd3aae2d41aa81cffcee457e36773abb21ff9be1"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libhashbrown-0d68279a0556a14a.rmeta",
+      "sha256": "a51fa2d7899333a1543ee943aa82f2315f8d7ffe01c50f274bce829499b203a4"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/liblibc-100992bf2f65c3d3.rlib",
+      "sha256": "0ec19c053c39021ed878156c473ea4ace5e16f258b84e1af75f011d4f4a7a274"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/liblibc-100992bf2f65c3d3.rmeta",
+      "sha256": "dd2712335e53dc3717912706195edc7cd3bbf1a8d65967f96ecb040a9ddec251"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libmemchr-1b829c2977f71d49.rlib",
+      "sha256": "db5fd6b2dcd18eda11be70523bb06f2aaa6242a36953402c66835b45fb53c99c"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libmemchr-1b829c2977f71d49.rmeta",
+      "sha256": "65d64eef95203667396e38ed82dab1707b17dc19c2af0744416e9dfdac84886c"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libminiz_oxide-28efae8566849c68.rlib",
+      "sha256": "33c79d221952ab5b9b68a12fd136f22acfc5542184709a7ade8369ed73e54933"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libminiz_oxide-28efae8566849c68.rmeta",
+      "sha256": "0fc7a8a38972c81b2fc8a713cad43281e48f3d6d1c87cc030a76e58c7ff59a96"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libobject-dce0e072b85d966b.rlib",
+      "sha256": "2f2f59ecb235f2ffbf06a1e6e506b3d13fb5b330293a454f32bce8a3c10b9eb1"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libobject-dce0e072b85d966b.rmeta",
+      "sha256": "b817b05e438e6b54bfcf8457723417f6bb80070c34e7407dfdbc6e87d5143dd4"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libpanic_abort-c36195aeb2c2dde7.rlib",
+      "sha256": "68e5935be00bc8ffac2382854f0d85345f43ef967a68b62edb19e494fff59c5e"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libpanic_abort-c36195aeb2c2dde7.rmeta",
+      "sha256": "9b3903d91e47a41c511cd09aa08a66d03a32797a3fdb7008ec8b98b48bddc8f6"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libpanic_unwind-fe02be65d200ab53.rlib",
+      "sha256": "841c04376a0426419e83ca3716498a28d8e440c799835224bece08f929d8574c"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libpanic_unwind-fe02be65d200ab53.rmeta",
+      "sha256": "69bf2e0f999cdae3e779134104111c95e29bf423d73c21726cb802de1893d557"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libproc_macro-a3b19c24b2fec9e8.rlib",
+      "sha256": "b1c5603f6de290ab2052ffa43ec0ca6be763d1f1be1497f9f708a3d3dfe20436"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libproc_macro-a3b19c24b2fec9e8.rmeta",
+      "sha256": "bf4e244be0395d805f1a02c5f2ffe66149e79108567af61f207efb1c62556c24"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libprofiler_builtins-545b065f2762f489.rlib",
+      "sha256": "fcb2e39b4977faaaf3ed72b726aabdbf791825bf157acb91870f8f1f24cf90cf"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libprofiler_builtins-545b065f2762f489.rmeta",
+      "sha256": "d78a2c5ee38c0c96f7e4092ffefebcd1551beba8f9d49655dcc3f4325c0cf81a"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc-nightly_rt.asan.a",
+      "sha256": "453521224b21a54ae3c4778a5ef8e68e5d343b3bf22b41cfaa34a76d695ec4ff"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc-nightly_rt.dfsan.a",
+      "sha256": "b1570bfd9d96a41105be4888ae633e19d675828d93aaeb2939bdfb3bafc7cbdc"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc-nightly_rt.lsan.a",
+      "sha256": "d00bf129062a02039302e9086e9cc8c52f7d6d98aadee0219c48b8c3cfdb6b3e"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc-nightly_rt.msan.a",
+      "sha256": "4f3baf6189e26cbaf22217d0dabf4e74b7f550debef8ab407d08d1a67f5379c8"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc-nightly_rt.rtsan.a",
+      "sha256": "fc4b65f355411025f7c0635fe151d325b034b78324ad3f84341161b037e79bb8"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc-nightly_rt.safestack.a",
+      "sha256": "c8a0e984d6cb00c94538103c91a490be0f4342141d61229afe7e82e1b2079bd9"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc-nightly_rt.tsan.a",
+      "sha256": "052419b70368dcc5a146d5087d5a486aee1d857959e41ed20d96b5743b330844"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc-nightly_rt.ubsan.a",
+      "sha256": "5a457c3ea096f453dd4f90db7202286a09fee0863b20c5b58a4a887414cf671a"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_demangle-a9badfe45551765a.rlib",
+      "sha256": "4afb05a38e5e223179ec77c4b93e3d2c51a99dc2d52841ed524f6396227abc06"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_demangle-a9badfe45551765a.rmeta",
+      "sha256": "af289b7e98adfe0e330ac6391df9bb0b559b7c8d4ada00878a28af490e0223e7"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_literal_escaper-85cce64bf06933be.rlib",
+      "sha256": "553cc9a3798fb178da85e8ad3d2112c6388aeacbdd81c5defe6e7c37651f6836"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_literal_escaper-85cce64bf06933be.rmeta",
+      "sha256": "a089e3ac35d1b8c335941682d653ce8a525684e32b4ec40e1bd3b54b7fe18421"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_std_workspace_alloc-70f81e682a6f88c1.rlib",
+      "sha256": "200b15f47063fecb77841ddf312098b25707325c8227c99235b06a98e8253d67"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_std_workspace_alloc-70f81e682a6f88c1.rmeta",
+      "sha256": "054724a1c6bce73dc440a8090aa93bccf07eedd3d7b79ae6008fde1e5beda965"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_std_workspace_core-05e88323e570840b.rlib",
+      "sha256": "3eceea391a1bd393691707c65a1c430cb02fa24f52ecc6675abc4ae52d4fa023"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_std_workspace_core-05e88323e570840b.rmeta",
+      "sha256": "63bc89b58a100bbd588494bac0dcc9f7d1bbc84e6af9d9eb158f68372fc388ea"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_std_workspace_std-b288a43e961b948d.rlib",
+      "sha256": "45758fac4b7a17959503bbb8c32af27a73faf586a9c09298e62e148e87022fa5"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_std_workspace_std-b288a43e961b948d.rmeta",
+      "sha256": "dd8a7f6b60be142562af3b40bd88c2d7a040430a0ac3430efc51e7ea8b5e70be"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libstd-16de4ef7b3d1c617.rlib",
+      "sha256": "583ea9e927be3767eea51edf95ee6eeb2d794dd729e6ea84d0bc7297c4e24dce"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libstd-16de4ef7b3d1c617.rmeta",
+      "sha256": "908c8e80b26c35a167f9d4d28752764dcfcf136d3eba0770428b24bc005803a3"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libstd-16de4ef7b3d1c617.so",
+      "sha256": "fbb2c15805017b1dbe432e599c1c993594020e8eecec2b4b8d4719f4dd2c0812"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libstd_detect-517c9daa2b67f6b2.rlib",
+      "sha256": "5b96aa12fb30ca16e9f29522e097616981092967d581bb45696efb8d0f271c15"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libstd_detect-517c9daa2b67f6b2.rmeta",
+      "sha256": "b0d08b1f8a5a137d31ed54495b709d55052b0df3f0d3b5dedc2040ca9f5d38f2"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libsysroot-76f52eca4736b15c.rlib",
+      "sha256": "728121170e7dab68746ac089d4861c66f6d2ec837bc81ee305f047ad45403b11"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libsysroot-76f52eca4736b15c.rmeta",
+      "sha256": "b62b5489a2811f313bf4afd8009d3db4ad383f4f4fd6fb64396810e3163140b2"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libtest-b12475555f8c2d67.rlib",
+      "sha256": "87099763a14bae2f89ea8e81da2a25b494b513abb12b13cf5d78b753092fe44a"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libtest-b12475555f8c2d67.rmeta",
+      "sha256": "43233aed948ba755f6d365f4f4b54a64884c65f7ed222d6951c68efe6bbf7ff7"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libunwind-3edbe6eaa1ce6286.rlib",
+      "sha256": "703350f28b803fc8c01aeb534e123694c79d18b94de98935f6df1b7a310a5168"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libunwind-3edbe6eaa1ce6286.rmeta",
+      "sha256": "68b976451842b90e7388a73a7649c14d77e709a8681c4c1757c6e9a2fa689da1"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/libexec/rust-analyzer-proc-macro-srv",
+      "sha256": "018772c7c0d84afb45f7f6efa5e894dc23d7a536e702104b12565dedb25eebbc"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/doc/cargo/LICENSE-APACHE",
+      "sha256": "8ada45cd9f843acf64e4722ae262c622a2b3b3007c7310ef36ac1061a30f6adb"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/doc/cargo/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/doc/cargo/LICENSE-THIRD-PARTY",
+      "sha256": "cbc759b1f17a2ac38fe3eb9e9563b1a08ba0f900611c49faaf68b46907b6d898"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/doc/cargo/README.md",
+      "sha256": "d9b7b448fdd1bcdff86dc4034733602b8bcb60bdc1a14c37148525b67a157054"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/doc/rust/COPYRIGHT-library.html",
+      "sha256": "9f88d67b430ce63929b85c012816c6b0cb6eaf369e3e8b9da771966cbc72fafa"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/doc/rust/COPYRIGHT.html",
+      "sha256": "70e595b8a8fd11b44d911847e6a6a701ebcd70aa0eeb42cc38946fc4047b2d81"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/doc/rust/README.md",
+      "sha256": "b3f6ef2fef88b98cb9ec013a5c86213095e53e40eb228679574e4d06517f33c8"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/doc/rust/licenses/Apache-2.0.txt",
+      "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/doc/rust/licenses/BSD-2-Clause.txt",
+      "sha256": "f32fb3b417a194167cfad068223fc975ba96c5960513a10f66a3c28720aec1df"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/doc/rust/licenses/CC-BY-SA-4.0.txt",
+      "sha256": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/doc/rust/licenses/GCC-exception-3.1.txt",
+      "sha256": "a3966c9410ef94a1efbfa9ec04e9c1994026a70623fbf0885ce36737bfba3b54"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/doc/rust/licenses/GPL-2.0-only.txt",
+      "sha256": "54b212ba1f97f6948fa5486239ab505dd820b02e50cbfd296b4062c8609a70af"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/doc/rust/licenses/GPL-3.0-or-later.txt",
+      "sha256": "05315fce6c35f79b8a35454828995fa26336f235895ac64557abc028f4ffcea2"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/doc/rust/licenses/ISC.txt",
+      "sha256": "0ff61769b238634e042ab759dddfd104a8e69d091e3600ae3410e401a6164381"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/doc/rust/licenses/LLVM-exception.txt",
+      "sha256": "e34c58338bd89d43e709e226610d8f32b3e3c47f4ad9a99a8dc1d4ac7842488e"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/doc/rust/licenses/MIT.txt",
+      "sha256": "b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/doc/rust/licenses/NCSA.txt",
+      "sha256": "39cb0234065c92b9e6cee3830cbb52b1aa289aa8fe9ba2e66730fec5cf05c630"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/doc/rust/licenses/OFL-1.1.txt",
+      "sha256": "8eea8287e5876b539670cadb82e99f9a7afddec6f6730811be1daf25d2e9bcfd"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/doc/rust/licenses/Unicode-3.0.txt",
+      "sha256": "f5062c9a188d81dfe66b56db4182dcf9e4b17c0d9b0d311a8e20b3a1b075c443"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-add.1",
+      "sha256": "e37eb5889856fcb19ff43dd2a7952aef092d8a5fc1f808b200a3c99d18c7dd79"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-bench.1",
+      "sha256": "0fe20c50e1252b7786ac4dce6ad38a5d3843f1dd24a740c0516514758d55c324"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-build.1",
+      "sha256": "ea0cb3adad4278bb427abb8fd7d2a96eff295d5b13a3f1d5c4b0933d5b3da9b0"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-check.1",
+      "sha256": "006c2a65dc3a8a5c56e351511678748c3bbdd3c3eeb5bfcf95b9e20828b04505"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-clean.1",
+      "sha256": "30848c4ccdf1b62b0822aa606da9d534660d60c15dc92dc811540a4ca307ffac"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-doc.1",
+      "sha256": "f43d4c37fbf4aaacd50fd65a5e3527c4b06c16ece8e48cda1055b5a4f4ed171a"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-fetch.1",
+      "sha256": "d77bbb69048b7d1fc193b3644ac7ad96c5f000be98ad55e3e4ec896a1cf821c8"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-fix.1",
+      "sha256": "5c7c676229879e262a3135298c22800c5c1afb57710ec19cc6dd2c8d23224ea6"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-generate-lockfile.1",
+      "sha256": "9d673faf1b7c2bb645e1711592440da8d681c8a99744a8f8a927d6144446bc48"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-help.1",
+      "sha256": "86b2088f8914fd887f14d3a691110bcd4fa3727ba77d5ace13de2c7cc2860df7"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-info.1",
+      "sha256": "5e0b554a0d87716c2c3314289d225d8dfeaf2baad9ddc2b1666aed190b2761e4"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-init.1",
+      "sha256": "574759d2269dff096b1c04bc1ae906c3a80389830966e6b5b2130410181f3a9d"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-install.1",
+      "sha256": "f6e08bbcf49ece3d16866c122b6fc4102bf812c4e8adafa363a2cadeefba068e"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-locate-project.1",
+      "sha256": "021abaf05ac72ac32bb7373ed9805bba19e204db25675895d2d41c013646f8d4"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-login.1",
+      "sha256": "53a957a73cfcac30b751a5c6277f94b5a8511ce3cc2af144678a285a598c417a"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-logout.1",
+      "sha256": "0f98f10235921e4fd2dd82e76c7fbf551121bef88cf8ef28027072c5d3ff5857"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-metadata.1",
+      "sha256": "572a3e2f8d7753855d6dab6941961deb5ac9b99c9ad7d4d3423d8e5f6bc61196"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-new.1",
+      "sha256": "920fa6698c28a2f5c2b2cfe69d1e4599e2698a0bceb3d514f19d891ec23b446b"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-owner.1",
+      "sha256": "23e71b0c6b5f2701f978b818420835db0e74a938dccdc251ddb2f1c163f20d3d"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-package.1",
+      "sha256": "7c2c62f0aa11d7fbb4a5095377316b9a691deb594168ae886cd0a7aa9ea157ff"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-pkgid.1",
+      "sha256": "f9353443ca1c342f95845579e56dd69410e7517116dd76efda9ab3845c074058"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-publish.1",
+      "sha256": "6d4859d5a12d4a8c814cc50b389d2f3d286bc6baae59d5c70e4cebb40058216c"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-remove.1",
+      "sha256": "ba248f85986b141882454f3313eafb5a64a8f244b6abcbb1f9e7114c56fbfbf2"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-report-future-incompatibilities.1",
+      "sha256": "a7642c840631e5659ef653271035760b1dc6c3fcf998b8d347fb49965a3ad35a"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-report.1",
+      "sha256": "be9d8fe4a569a90e7e5d48c35c5daa74d1728133dc0f43240121654045b6f815"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-run.1",
+      "sha256": "85650a39631df37c75e2d894e723710c39f65b86096c4330ede6a99c3b4fd0be"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-rustc.1",
+      "sha256": "b7fba799920da5bb8c510e8c9e3c91bde56abb6feb705efeca9a3a42d15cccf2"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-rustdoc.1",
+      "sha256": "9c558ed0899cf8e966d417dc2fea86d837c88b854bcdb0c62c30656fc41949d0"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-search.1",
+      "sha256": "4761782dd91b5c471bf1b3fc5a3c7912c3c6935706383f3b2b44efb3a1893bea"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-test.1",
+      "sha256": "76453131dbcc0f2bbc98d554dbda232b6ce5ebd6b9017276e542958e3b231329"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-tree.1",
+      "sha256": "9b0213fbb4e50ccaffc3bf1ab5bd3f7a50204059262f3b194dc99c12535f0ebb"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-uninstall.1",
+      "sha256": "145d9580dc8a5e5a73cc4a8dd27827e0413e2bad589b2e62fa4dff8798ffc980"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-update.1",
+      "sha256": "70c9233ea2390f96d59d217dfd69081d081a43949bdecd0955eed5a4038b0885"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-vendor.1",
+      "sha256": "a8c4742f6b0b6d46da8b9cdc69766412efa72e02bf307753242c51394815bce4"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-version.1",
+      "sha256": "1dc8ad353b33ef871660f7d5af5e977b07a32bf718adce2deb85efdd5568e44b"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo-yank.1",
+      "sha256": "a324983332e33580330c0902af4ee7713940bf219c44a1e3a12fc9b8b0d58309"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/cargo.1",
+      "sha256": "c483b800c9aceb307fb15ea4138783838cb379b6f4e306a8dabe84af8fd4b01d"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/rustc.1",
+      "sha256": "7cd352cf314b7c2fce90e3ab88bfa65a2cbcf7d5a18346e3f27d2540ddd3c33a"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/man/man1/rustdoc.1",
+      "sha256": "da5b701f019c8a33f0e605dbc1243a5cb294bffe940a8fcef62c734c2aa71ec0"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/share/zsh/site-functions/_cargo",
+      "sha256": "f2028837def4b25c8b22ef17ce88973805be697b9b7cc948bcc7cb5944981e78"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/update-hashes/1.85.1-x86_64-unknown-linux-gnu",
+      "sha256": "bbd16dea6bf2a15700503ba6ab7113722fe38d669313361b0eddb993d4cd9877"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/rustup/update-hashes/nightly-2026-08-21-x86_64-unknown-linux-gnu",
+      "sha256": "2035fab6506dcc22768bf55b53aab0e6eac052a2359ad3524089d72e1c1c4b23"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/cargo/bin/cargo-kani",
+      "sha256": "a55604d649482b4ebf7a592893c2061837e9a6e37108e712655ef17fa6961139"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/cargo/bin/kani",
+      "sha256": "a628d78d222ab73345c2a274a07c6510a0a9e605d679e452a3cb434eadac907b"
+    },
+    {
+      "tool": "kani",
+      "path": "/usr/local/cargo/bin/rustup",
+      "sha256": "b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55"
+    },
+    {
+      "tool": "kani",
+      "path": "/opt/bugsbuddy-harness/automatic.rs",
+      "sha256": "51c84675b2bd17613347a880bcc950220dcbcc670d587e6e7289a2c7cf8545ba"
+    },
+    {
+      "tool": "kani",
+      "path": "/opt/bugsbuddy-harness/revision",
+      "sha256": "8740c533b12b799454b64d008aa504aae901ae88db3797b4882a50238c0bb727"
+    },
+    {
+      "tool": "cbmc",
+      "path": "/usr/local/bin/sabkaproof-cbmc",
+      "sha256": "9d1bee45bf2ec7cbf7601ca1bc3b1d8fc840f2152575142e35b9edcd97a079ea"
+    },
+    {
+      "tool": "cbmc",
+      "path": "/usr/local/bin/cbmc",
+      "sha256": "39e5ac5e2a1b379576d711797b2dd0fb104f382cd8e543109b73436e29052db0"
+    },
+    {
+      "tool": "cbmc",
+      "path": "/usr/local/bin/goto-cc",
+      "sha256": "6dbd73998ca4b1756c7478ed0b79c0bf14463480945ec48c2a5ead3bc46d1066"
+    },
+    {
+      "tool": "cbmc",
+      "path": "/usr/local/bin/goto-inspect",
+      "sha256": "81b981d7ca3f0528d4bb3b277b682473de41f52c82999682c8451f8ef7cb96f8"
+    },
+    {
+      "tool": "cbmc",
+      "path": "/usr/local/bin/goto-harness",
+      "sha256": "afdad5438d60cf495fc4d28e4121f873c391533a9138bc5cbd0a4b5b793ebccf"
+    }
+  ],
+  "scope": "Every regular file under copied non-dpkg payload roots, not a static-link SBOM."
+}

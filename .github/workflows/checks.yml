@@ -1,0 +1,61 @@
+name: Runner checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      native_image_checks:
+        description: Build the pinned image and run owned native acceptance fixtures
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  library:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        node: ["22", "24"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.26.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm test
+      - name: Import the installed public entry without a TypeScript loader
+        run: node --input-type=module -e 'import {createRunner} from "@workspace/native-runner"; if (typeof createRunner !== "function") process.exit(1)'
+      - name: Check public package declarations
+        run: pnpm exec tsc --noEmit --strict --module NodeNext --moduleResolution NodeNext --target ES2022 tests/consumer.ts
+  native-image:
+    if: github.event_name == 'workflow_dispatch' && inputs.native_image_checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.26.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Build only a local acceptance image
+        run: docker build --platform linux/amd64 --tag bugsbuddy-runner:acceptance kani-worker
+      - name: Run real owned fixtures against the exact local image
+        run: pnpm test:container "$(docker image inspect bugsbuddy-runner:acceptance --format '{{.Id}}')"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-acceptance-receipt
+          path: |
+            generated-artifacts/container-acceptance.tap
+            generated-artifacts/container-evidence.json
+          if-no-files-found: warn
+# No registry login, write permission, docker push or npm publish is configured.

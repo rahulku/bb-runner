@@ -1,0 +1,5 @@
+[package]
+name = "owned-runner-compile-error"
+version = "0.0.0"
+edition = "2021"
+publish = false

@@ -1,0 +1,51 @@
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +15
++++++++++++++++
+Progress: resolved 15, reused 15, downloaded 0, added 15, done
+
+dependencies:
++ fast-xml-parser 5.12.0
++ smol-toml 1.9.1
++ zod 4.5.4
+
+devDependencies:
++ @types/node 25.9.5
++ esbuild 0.27.3
++ typescript 5.9.3
+
+Done in 1s using pnpm v10.26.1
+
+> @workspace/native-runner@0.1.0 pretest /home/runner/workspace/generated-artifacts/component-projects/runner
+> pnpm run build
+
+
+> @workspace/native-runner@0.1.0 build /home/runner/workspace/generated-artifacts/component-projects/runner
+> node build.mjs
+
+
+> @workspace/native-runner@0.1.0 test /home/runner/workspace/generated-artifacts/component-projects/runner
+> node --test tests/*.test.mjs
+
+✔ public requests reject commands, host paths, mutable images and unconsented network use (5.023574ms)
+✔ built public and budget entries inherit one partly consumed clock (12.891498ms)
+✔ an expired inherited deadline never resolves a source or launches Docker (0.523288ms)
+✔ native failure evidence survives nonzero exit and output incompleteness (9.930387ms)
+✔ launch exceptions and timeout receipts always trigger cleanup without retries (2.639851ms)
+✔ preparation sanitizes config before any online Cargo (17.184371ms)
+✔ preparation sanitizes config.toml before any online Cargo (10.723772ms)
+✔ preparation sanitizes config and config.toml before any online Cargo (12.624869ms)
+✔ unconsented preparation and executable Cargo configuration launch no container (6.273726ms)
+✔ worker source identity remains the retained version, not a newly claimed release (2.170629ms)
+✔ compiled distribution has no incremental compiler cache (1.182342ms)
+✔ acceptance wrapper rejects mutable or missing image identities before execution (210.63354ms)
+✔ failed suite startup retains its failure but removes stale acceptance evidence (120.069116ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 472.575695
+Installed public ESM import: passed

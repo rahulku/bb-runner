@@ -1,0 +1,56 @@
+{
+  "schema": "bugsbuddy.apple-silicon-evidence-review/1",
+  "origin": "Owner executed the private handoff on their authorized local Mac; returned receipts were checked in the workspace.",
+  "originalArchiveSha256": "a78ddc62fa00d12d24d4377013e099f1a785b9a01fa68f410a328286309b8992",
+  "bundleSourceFingerprint": "98997c0cfe65d303e9ed4dd4292f1f09c2fad6ec2afd478a9674fca857ea3279",
+  "host": {
+    "os": "darwin",
+    "architecture": "arm64",
+    "node": "v26.13.1",
+    "macOS": "26.6",
+    "model": "Mac17,3"
+  },
+  "docker": {
+    "os": "linux",
+    "architecture": "arm64",
+    "version": "29.9.3",
+    "resources": {
+      "cpus": 10,
+      "memoryBytes": 8319438848
+    }
+  },
+  "images": [
+    {
+      "tool": "kani",
+      "tag": "bugsbuddy/kani-worker:mac-acceptance-98997c0cfe65",
+      "available": true,
+      "imageId": "sha256:b6ec31b43b5a48fb82eb49abd0b64224ef2f6539723eded471e64f0221a2c009",
+      "sourceSha256": "f8c999ebd2aef5ff160b91a24ac0b4d58cfbb9738c9396a5e7d9d4e20eccdebe",
+      "platform": "linux/amd64",
+      "error": null,
+      "runtimeReady": true,
+      "versionOutput": "Kani Rust Verifier 0.68.0 (cargo plugin)\nCBMC 6.11.0"
+    },
+    {
+      "tool": "cbmc",
+      "tag": "bugsbuddy/cbmc-worker:mac-acceptance-98997c0cfe65",
+      "available": true,
+      "imageId": "sha256:f271690f5878e87e44c13cf910637b3199b309ec2676d79cd9360f2538b4d7aa",
+      "sourceSha256": "c748cd07a47ef1ea99d494dd891f60b6c1734afecf546127b9111d24a9c204a8",
+      "platform": "linux/amd64",
+      "error": null,
+      "runtimeReady": true,
+      "versionOutput": "6.10.0 (n/a)"
+    }
+  ],
+  "checks": {
+    "offline": 16,
+    "compatibility": 6,
+    "nativeContainer": 10,
+    "explicitBuilds": 2,
+    "launches": 16,
+    "inheritedLaunchTimeoutMs": 59999
+  },
+  "redactions": "Only /Users/<account> prefixes were replaced with /Users/<redacted>; native verdicts and traces were not changed.",
+  "limitation": "Observed owner-run fixture acceptance on this host and these images; not a signed attestation or universal Mac/release certification."
+}

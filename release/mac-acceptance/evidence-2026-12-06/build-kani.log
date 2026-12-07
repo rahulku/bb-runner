@@ -1,0 +1,63 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.96kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/rust:1.85-bookworm
+#2 ...
+
+#3 [auth] library/rust:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/rust:1.85-bookworm
+#2 DONE 0.9s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/9] FROM docker.io/library/rust:1.85-bookworm@sha256:e51d0265072d2d9d5d320f6a44dde6b9ef13653b035098febd68cce8fa7c0bc4
+#5 resolve docker.io/library/rust:1.85-bookworm@sha256:e51d0265072d2d9d5d320f6a44dde6b9ef13653b035098febd68cce8fa7c0bc4 done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 4.17kB done
+#6 DONE 0.0s
+
+#7 [3/9] RUN useradd --uid 1000 --create-home --shell /usr/sbin/nologin kani
+#7 CACHED
+
+#8 [2/9] RUN rustup toolchain install "nightly-2026-08-21" --profile minimal --no-self-update     && rustup default "nightly-2026-08-21"     && cargo install --locked kani-verifier --version "0.68.0"
+#8 CACHED
+
+#9 [4/9] WORKDIR /workspace
+#9 CACHED
+
+#10 [5/9] RUN cargo kani setup
+#10 CACHED
+
+#11 [6/9] RUN apt-get update && apt-get install -y --no-install-recommends jq     && rm -rf /var/lib/apt/lists/*
+#11 CACHED
+
+#12 [7/9] COPY entrypoint.sh /usr/local/bin/sabkaproof-kani-worker
+#12 DONE 0.0s
+
+#13 [8/9] RUN chmod 0555 /usr/local/bin/sabkaproof-kani-worker
+#13 DONE 0.2s
+
+#14 [9/9] RUN test "0.68.0" = "0.68.0"     && mkdir -p /opt/bugsbuddy-harness     && curl --fail --location --retry 3 https://raw.githubusercontent.com/model-checking/kani/0d2328a93f0e0ff66132d6bfa1a7d884877cf862/kani-compiler/src/kani_middle/transform/automatic.rs -o /opt/bugsbuddy-harness/automatic.rs     && printf '%s\n' 0d2328a93f0e0ff66132d6bfa1a7d884877cf862 > /opt/bugsbuddy-harness/revision     && chmod -R a-w /opt/bugsbuddy-harness
+#14 0.382   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+#14 0.383                                  Dload  Upload   Total   Spent    Left  Speed
+#14 0.383   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100 96348  100 96348    0     0   277k      0 --:--:-- --:--:-- --:--:--  280k
+#14 DONE 0.7s
+
+#15 exporting to image
+#15 exporting layers 0.1s done
+#15 exporting manifest sha256:90c0c7c4e59edb7aed2130aa956a4ac72dda8bf191462feb50b9e33b5e2aeee8 done
+#15 exporting config sha256:3fc7af6883ca8eb8989316c5f2bdd502497fdee7114dda9c2835277adf4952c8
+#15 exporting config sha256:3fc7af6883ca8eb8989316c5f2bdd502497fdee7114dda9c2835277adf4952c8 done
+#15 exporting attestation manifest sha256:fd051dfb54b276ec836622c6a9a529ea2a5ee6fcf8ec3e000abf872028423940 done
+#15 exporting manifest list sha256:4def73d3c02236ae28dfce4e7f1d22cc5452760c4bf9d9d7fc04b520b39dd207 done
+#15 naming to docker.io/bugsbuddy/kani-worker:mac-acceptance-5f940a225607 done
+#15 DONE 0.1s

@@ -1,0 +1,50 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.96kB 0.1s
+#1 transferring dockerfile: 1.97kB 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/rust:1.85-bookworm
+#2 DONE 0.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/9] FROM docker.io/library/rust:1.85-bookworm@sha256:e51d0265072d2d9d5d320f6a44dde6b9ef13653b035098febd68cce8fa7c0bc4
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 35B done
+#5 DONE 0.0s
+
+#6 [5/9] RUN cargo kani setup
+#6 CACHED
+
+#7 [6/9] RUN apt-get update && apt-get install -y --no-install-recommends jq     && rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [3/9] RUN useradd --uid 1000 --create-home --shell /usr/sbin/nologin kani
+#8 CACHED
+
+#9 [8/9] RUN chmod 0555 /usr/local/bin/sabkaproof-kani-worker
+#9 CACHED
+
+#10 [4/9] WORKDIR /workspace
+#10 CACHED
+
+#11 [2/9] RUN rustup toolchain install "nightly-2026-08-21" --profile minimal --no-self-update     && rustup default "nightly-2026-08-21"     && cargo install --locked kani-verifier --version "0.68.0"
+#11 CACHED
+
+#12 [7/9] COPY entrypoint.sh /usr/local/bin/sabkaproof-kani-worker
+#12 CACHED
+
+#13 [9/9] RUN test "0.68.0" = "0.68.0"     && mkdir -p /opt/bugsbuddy-harness     && curl --fail --location --retry 3 https://raw.githubusercontent.com/model-checking/kani/0d2328a93f0e0ff66132d6bfa1a7d884877cf862/kani-compiler/src/kani_middle/transform/automatic.rs -o /opt/bugsbuddy-harness/automatic.rs     && printf '%s\n' 0d2328a93f0e0ff66132d6bfa1a7d884877cf862 > /opt/bugsbuddy-harness/revision     && chmod -R a-w /opt/bugsbuddy-harness
+#13 CACHED
+
+#14 exporting to image
+#14 exporting layers done
+#14 writing image sha256:dd63b2692f5f545ec0c0f95be613a5753b13e317099c081ed3a40a316703c013 done
+#14 naming to docker.io/library/bugsbuddy-runner:acceptance 0.0s done
+#14 DONE 0.1s

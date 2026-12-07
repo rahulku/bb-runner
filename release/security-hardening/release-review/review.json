@@ -1,0 +1,348 @@
+{
+  "schema": "bugsbuddy.runner-release-review/1",
+  "reviewedAt": "2026-12-07T02:21:39.883Z",
+  "status": "review-completed-with-release-blockers",
+  "localUseApproved": true,
+  "publicationApproved": false,
+  "redistributionReady": false,
+  "images": {
+    "kani": {
+      "imageId": "sha256:c4a2b524390080f79ee7baae733cdb3d03ac89d1c9b03ce808546f04a8153089",
+      "sourceSha256": "f8c999ebd2aef5ff160b91a24ac0b4d58cfbb9738c9396a5e7d9d4e20eccdebe",
+      "installedPackages": 162,
+      "copiedPayloadFiles": 284,
+      "noticeFiles": 183
+    },
+    "cbmc": {
+      "imageId": "sha256:fff03a1d162cf01806bc25ad3957563a0f5f16f4a3e2f6258672ea26038b0cfa",
+      "sourceSha256": "c748cd07a47ef1ea99d494dd891f60b6c1734afecf546127b9111d24a9c204a8",
+      "installedPackages": 134,
+      "copiedPayloadFiles": 5,
+      "noticeFiles": 294
+    }
+  },
+  "critical": {
+    "scannerOccurrencesUnchanged": 35,
+    "reviewedNotAffectedInRecordedPackages": 35,
+    "unresolvedOccurrences": 0,
+    "scannerSuppressionsAdded": false
+  },
+  "notices": {
+    "installedImageNoticeFiles": 477,
+    "nodeProductionPackages": 10,
+    "nodeSupplement": "@nodable/entities@3.1.0 missing shipped text supplemented from its registry-pinned upstream commit.",
+    "conservativeRustRegistryPackages": 534,
+    "checksumVerifiedSourceArchives": 534,
+    "rustPackagesWithShippedNoticeText": 495,
+    "rustPackagesWithSupplementedNoticeText": 12,
+    "unresolvedRustNoticePackages": [
+      {
+        "name": "block2",
+        "version": "0.6.2",
+        "declaredLicense": "MIT",
+        "lockfiles": [
+          "kani-cli",
+          "kani-release-source"
+        ],
+        "status": "full-notice-text-or-proof-of-exclusion-required"
+      },
+      {
+        "name": "difflib",
+        "version": "0.4.0",
+        "declaredLicense": "MIT",
+        "lockfiles": [
+          "kani-release-source"
+        ],
+        "status": "full-notice-text-or-proof-of-exclusion-required"
+      },
+      {
+        "name": "dispatch2",
+        "version": "0.3.1",
+        "declaredLicense": "Zlib OR Apache-2.0 OR MIT",
+        "lockfiles": [
+          "kani-cli",
+          "kani-release-source"
+        ],
+        "status": "full-notice-text-or-proof-of-exclusion-required"
+      },
+      {
+        "name": "enum-map",
+        "version": "3.1.0",
+        "declaredLicense": "MIT OR Apache-2.0",
+        "lockfiles": [
+          "rustup-source"
+        ],
+        "status": "full-notice-text-or-proof-of-exclusion-required"
+      },
+      {
+        "name": "enum-map-derive",
+        "version": "1.0.1",
+        "declaredLicense": "MIT OR Apache-2.0",
+        "lockfiles": [
+          "rustup-source"
+        ],
+        "status": "full-notice-text-or-proof-of-exclusion-required"
+      },
+      {
+        "name": "fs_at",
+        "version": "0.2.1",
+        "declaredLicense": "Apache-2.0",
+        "lockfiles": [
+          "rustup-source"
+        ],
+        "status": "full-notice-text-or-proof-of-exclusion-required"
+      },
+      {
+        "name": "objc2",
+        "version": "0.6.4",
+        "declaredLicense": "MIT",
+        "lockfiles": [
+          "kani-cli",
+          "kani-release-source"
+        ],
+        "status": "full-notice-text-or-proof-of-exclusion-required"
+      },
+      {
+        "name": "objc2-cloud-kit",
+        "version": "0.3.2",
+        "declaredLicense": "Zlib OR Apache-2.0 OR MIT",
+        "lockfiles": [
+          "kani-cli",
+          "kani-release-source"
+        ],
+        "status": "full-notice-text-or-proof-of-exclusion-required"
+      },
+      {
+        "name": "objc2-core-data",
+        "version": "0.3.2",
+        "declaredLicense": "Zlib OR Apache-2.0 OR MIT",
+        "lockfiles": [
+          "kani-cli",
+          "kani-release-source"
+        ],
+        "status": "full-notice-text-or-proof-of-exclusion-required"
+      },
+      {
+        "name": "objc2-core-foundation",
+        "version": "0.3.2",
+        "declaredLicense": "Zlib OR Apache-2.0 OR MIT",
+        "lockfiles": [
+          "kani-cli",
+          "kani-release-source"
+        ],
+        "status": "full-notice-text-or-proof-of-exclusion-required"
+      },
+      {
+        "name": "objc2-core-graphics",
+        "version": "0.3.2",
+        "declaredLicense": "Zlib OR Apache-2.0 OR MIT",
+        "lockfiles": [
+          "kani-cli",
+          "kani-release-source"
+        ],
+        "status": "full-notice-text-or-proof-of-exclusion-required"
+      },
+      {
+        "name": "objc2-core-image",
+        "version": "0.3.2",
+        "declaredLicense": "Zlib OR Apache-2.0 OR MIT",
+        "lockfiles": [
+          "kani-cli",
+          "kani-release-source"
+        ],
+        "status": "full-notice-text-or-proof-of-exclusion-required"
+      },
+      {
+        "name": "objc2-core-location",
+        "version": "0.3.2",
+        "declaredLicense": "Zlib OR Apache-2.0 OR MIT",
+        "lockfiles": [
+          "kani-cli",
+          "kani-release-source"
+        ],
+        "status": "full-notice-text-or-proof-of-exclusion-required"
+      },
+      {
+        "name": "objc2-core-text",
+        "version": "0.3.2",
+        "declaredLicense": "Zlib OR Apache-2.0 OR MIT",
+        "lockfiles": [
+          "kani-cli",
+          "kani-release-source"
+        ],
+        "status": "full-notice-text-or-proof-of-exclusion-required"
+      },
+      {
+        "name": "objc2-encode",
+        "version": "4.1.0",
+        "declaredLicense": "MIT",
+        "lockfiles": [
+          "kani-cli",
+          "kani-release-source"
+        ],
+        "status": "full-notice-text-or-proof-of-exclusion-required"
+      },
+      {
+        "name": "objc2-io-surface",
+        "version": "0.3.2",
+        "declaredLicense": "Zlib OR Apache-2.0 OR MIT",
+        "lockfiles": [
+          "kani-cli",
+          "kani-release-source"
+        ],
+        "status": "full-notice-text-or-proof-of-exclusion-required"
+      },
+      {
+        "name": "objc2-quartz-core",
+        "version": "0.3.2",
+        "declaredLicense": "Zlib OR Apache-2.0 OR MIT",
+        "lockfiles": [
+          "kani-cli",
+          "kani-release-source"
+        ],
+        "status": "full-notice-text-or-proof-of-exclusion-required"
+      },
+      {
+        "name": "objc2-ui-kit",
+        "version": "0.3.2",
+        "declaredLicense": "Zlib OR Apache-2.0 OR MIT",
+        "lockfiles": [
+          "kani-cli",
+          "kani-release-source"
+        ],
+        "status": "full-notice-text-or-proof-of-exclusion-required"
+      },
+      {
+        "name": "objc2-user-notifications",
+        "version": "0.3.2",
+        "declaredLicense": "Zlib OR Apache-2.0 OR MIT",
+        "lockfiles": [
+          "kani-cli",
+          "kani-release-source"
+        ],
+        "status": "full-notice-text-or-proof-of-exclusion-required"
+      },
+      {
+        "name": "opentelemetry_sdk",
+        "version": "0.33.1",
+        "declaredLicense": "Apache-2.0",
+        "lockfiles": [
+          "rustup-source"
+        ],
+        "status": "full-notice-text-or-proof-of-exclusion-required"
+      },
+      {
+        "name": "opentelemetry",
+        "version": "0.33.1",
+        "declaredLicense": "Apache-2.0",
+        "lockfiles": [
+          "rustup-source"
+        ],
+        "status": "full-notice-text-or-proof-of-exclusion-required"
+      },
+      {
+        "name": "opentelemetry-http",
+        "version": "0.33.1",
+        "declaredLicense": "Apache-2.0",
+        "lockfiles": [
+          "rustup-source"
+        ],
+        "status": "full-notice-text-or-proof-of-exclusion-required"
+      },
+      {
+        "name": "opentelemetry-otlp",
+        "version": "0.33.1",
+        "declaredLicense": "Apache-2.0",
+        "lockfiles": [
+          "rustup-source"
+        ],
+        "status": "full-notice-text-or-proof-of-exclusion-required"
+      },
+      {
+        "name": "r-efi",
+        "version": "5.3.0",
+        "declaredLicense": "MIT OR Apache-2.0 OR LGPL-2.1-or-later",
+        "lockfiles": [
+          "kani-release-source",
+          "rustup-source"
+        ],
+        "status": "full-notice-text-or-proof-of-exclusion-required"
+      },
+      {
+        "name": "r-efi",
+        "version": "6.0.0",
+        "declaredLicense": "MIT OR Apache-2.0 OR LGPL-2.1-or-later",
+        "lockfiles": [
+          "kani-release-source",
+          "rustup-source"
+        ],
+        "status": "full-notice-text-or-proof-of-exclusion-required"
+      },
+      {
+        "name": "winapi-i686-pc-windows-gnu",
+        "version": "0.4.0",
+        "declaredLicense": "MIT/Apache-2.0",
+        "lockfiles": [
+          "kani-release-source"
+        ],
+        "status": "full-notice-text-or-proof-of-exclusion-required"
+      },
+      {
+        "name": "winapi-x86_64-pc-windows-gnu",
+        "version": "0.4.0",
+        "declaredLicense": "MIT/Apache-2.0",
+        "lockfiles": [
+          "kani-release-source"
+        ],
+        "status": "full-notice-text-or-proof-of-exclusion-required"
+      }
+    ],
+    "gitDependency": {
+      "name": "tracing-tree",
+      "sourceCommit": "841286bfffd3c2200810244506cd127013dbeff9",
+      "status": "pinned-upstream-Apache-and-MIT-texts-collected"
+    },
+    "exactLinkedCompositionEstablished": false,
+    "correspondingSourceDistributionEstablished": false
+  },
+  "supplementalFinding": {
+    "component": "Cargo 1.100.0-nightly, commit 514c56dd7321eecbfdcf9b6479519cf4edfab906",
+    "bundledOpenSSL": "3.6.3",
+    "bundledLibcurl": "8.21.0-DEV",
+    "bundledLibgit2": "1.9.6",
+    "status": "affected-version-present-reachability-review-required",
+    "advisoryExample": "CVE-2026-35189",
+    "upstreamSeverity": "Low",
+    "upstreamFixedVersion": "3.6.5",
+    "explanation": "OpenSSL documents a normal TLS peer-certificate memory-pressure path. Cargo can use TLS during explicitly consented dependency preparation. No exploit was run and feature-level reachability is not established.",
+    "source": "https://openssl-library.org/news/secadv/20260929.txt",
+    "decision": "Do not clear release solely from the OS package scan. Replace/rebuild the bundled client with patched dependencies or supply reviewed feature-level applicability evidence."
+  },
+  "supplementalLockScan": {
+    "sha256": "124bd101fdd2760554aab72f62b228c8ffbe5732ca3241838229a78b2853fe99",
+    "findings": [
+      {
+        "target": "kani/Cargo.lock",
+        "id": "GHSA-79m9-55jc-p6mw",
+        "package": "scanner",
+        "version": "0.0.0",
+        "severity": "LOW",
+        "url": "https://github.com/advisories/GHSA-79m9-55jc-p6mw"
+      }
+    ],
+    "limitation": "Source-lock inventory, not binary composition. The scanner@0.0.0 match is a workspace package without a registry source; correspondence to the advisory's separate registry project is not established."
+  },
+  "releaseBlockers": [
+    "Bundled Cargo libraries need a patched build or evidenced advisory disposition; exact static-link composition remains incomplete.",
+    "Resolve remaining full Rust notice texts or prove the relevant optional/platform packages were excluded from the Linux binaries.",
+    "Establish corresponding-source distribution for redistributed GPL/LGPL OS components and exact upstream build composition.",
+    "Owner approval of the BugsBuddy wrapper license and exact release remains outstanding."
+  ],
+  "limitations": [
+    "Linux installed-image IDs only; Mac source-matching builds have different identities and are not separately scanned here.",
+    "All original high/medium/low scanner results remain retained and are not waived.",
+    "No signed provenance, signed VEX, legal opinion or security certification is claimed.",
+    "Existing local defaults and Linux/Mac acceptance are unchanged."
+  ],
+  "rawEvidenceDirectory": "generated-artifacts/runner-release-review"
+}

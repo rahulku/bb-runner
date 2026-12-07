@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: public requests reject commands, host paths, mutable images and unconsented network use
+ok 1 - public requests reject commands, host paths, mutable images and unconsented network use
+  ---
+  duration_ms: 1.817333
+  type: 'test'
+  ...
+# Subtest: built public and budget entries inherit one partly consumed clock
+ok 2 - built public and budget entries inherit one partly consumed clock
+  ---
+  duration_ms: 3.455208
+  type: 'test'
+  ...
+# Subtest: an expired inherited deadline never resolves a source or launches Docker
+ok 3 - an expired inherited deadline never resolves a source or launches Docker
+  ---
+  duration_ms: 0.132667
+  type: 'test'
+  ...
+# Subtest: native failure evidence survives nonzero exit and output incompleteness
+ok 4 - native failure evidence survives nonzero exit and output incompleteness
+  ---
+  duration_ms: 2.581333
+  type: 'test'
+  ...
+# Subtest: launch exceptions and timeout receipts always trigger cleanup without retries
+ok 5 - launch exceptions and timeout receipts always trigger cleanup without retries
+  ---
+  duration_ms: 0.827833
+  type: 'test'
+  ...
+# Subtest: preparation sanitizes config before any online Cargo
+ok 6 - preparation sanitizes config before any online Cargo
+  ---
+  duration_ms: 5.69675
+  type: 'test'
+  ...
+# Subtest: preparation sanitizes config.toml before any online Cargo
+ok 7 - preparation sanitizes config.toml before any online Cargo
+  ---
+  duration_ms: 2.6135
+  type: 'test'
+  ...
+# Subtest: preparation sanitizes config and config.toml before any online Cargo
+ok 8 - preparation sanitizes config and config.toml before any online Cargo
+  ---
+  duration_ms: 3.298208
+  type: 'test'
+  ...
+# Subtest: unconsented preparation and executable Cargo configuration launch no container
+ok 9 - unconsented preparation and executable Cargo configuration launch no container
+  ---
+  duration_ms: 1.942708
+  type: 'test'
+  ...
+# Subtest: worker source identity remains the retained version, not a newly claimed release
+ok 10 - worker source identity remains the retained version, not a newly claimed release
+  ---
+  duration_ms: 0.57425
+  type: 'test'
+  ...
+# Subtest: compiled distribution has no incremental compiler cache
+ok 11 - compiled distribution has no incremental compiler cache
+  ---
+  duration_ms: 0.272084
+  type: 'test'
+  ...
+# Subtest: one image configuration covers local defaults, per-tool overrides and legacy Rust override
+ok 12 - one image configuration covers local defaults, per-tool overrides and legacy Rust override
+  ---
+  duration_ms: 0.915167
+  type: 'test'
+  ...
+# Subtest: kani explicit setup builds and probes the exact configured image without pulling
+ok 13 - kani explicit setup builds and probes the exact configured image without pulling
+  ---
+  duration_ms: 4.0135
+  type: 'test'
+  ...
+# Subtest: cbmc explicit setup builds and probes the exact configured image without pulling
+ok 14 - cbmc explicit setup builds and probes the exact configured image without pulling
+  ---
+  duration_ms: 1.415666
+  type: 'test'
+  ...
+# Subtest: missing images stay unavailable; doctor never builds, pulls or runs a replacement
+ok 15 - missing images stay unavailable; doctor never builds, pulls or runs a replacement
+  ---
+  duration_ms: 0.154875
+  type: 'test'
+  ...
+# Subtest: legacy Rust and C/C++ adapters use the shared selection and explicitly forbid implicit pulls
+ok 16 - legacy Rust and C/C++ adapters use the shared selection and explicitly forbid implicit pulls
+  ---
+  duration_ms: 0.597459
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 76.760917

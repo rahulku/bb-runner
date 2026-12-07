@@ -1,0 +1,39 @@
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+rustc 1.100.0-nightly (8925ea358 2026-08-20)
+binary: rustc
+commit-hash: 8925ea358a0f265ca61026aadc7ecc506c545cbe
+commit-date: 2026-08-20
+host: x86_64-unknown-linux-gnu
+release: 1.100.0-nightly
+LLVM version: 23.1.0
+cargo 1.100.0-nightly (514c56dd7 2026-08-19)
+/home/kani/.kani/kani-0.68.0/bin/kissat
+/home/kani/.kani/kani-0.68.0/bin/cbmc
+/home/kani/.kani/kani-0.68.0/license-notes.txt
+adduser
+apt
+autoconf
+automake
+autotools-dev
+base-files
+base-passwd
+bash
+bigreqsproto
+binutils
+binutils-common
+binutils-x86-64-linux-gnu
+bsdutils
+bzip2
+ca-certificates
+comerr-dev
+coreutils
+cpp
+cpp-12
+curl
+dash
+debconf
+debian-archive-keyring
+debianutils
+default-libmysqlclient-dev
+0d2328a93f0e0ff66132d6bfa1a7d884877cf862

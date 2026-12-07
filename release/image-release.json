@@ -1,0 +1,24 @@
+{
+  "schema": "bugsbuddy.runner-release/1",
+  "status": "unpublished",
+  "wrapperLicense": {
+    "spdx": "MIT",
+    "ownerApproved": true,
+    "scope": "BugsBuddy-owned native-runner code only; third-party terms unchanged",
+    "publicationApproved": false
+  },
+  "protocol": "bugsbuddy.runner/1",
+  "platform": "linux/amd64",
+  "kani": "0.68.0",
+  "rustToolchain": "nightly-2026-08-21",
+  "generatorRevision": "0d2328a93f0e0ff66132d6bfa1a7d884877cf862",
+  "legacyDevelopmentTag": "sabkaproof/kani-worker:rust-nightly-2026-08-21-kani-0.68.0",
+  "approvedRegistryRepository": null,
+  "registryDigest": null,
+  "localImageId": null,
+  "baselineSourceRevision": "f82b26363529073355a2dbb480ede609a3a70f12",
+  "previousDockerfileSha256": "5561aed667fe014d4973cc07ea91e258c0359189b5e05052758033efc3f07470",
+  "dockerfileSha256": "3ab808b3d3f9fcfc1587c0445431f5e0ad298d68ecb90324a4b49ecf8b9790ab",
+  "entrypointSha256": "2c7e696c9017909abfc2ccf34ea9440c3b5e0c3ca2028c33b5ed957e5f6f2fc7",
+  "publicationRequires": ["owner", "repository names", "licenses", "Docker Hub namespace", "exact release approval", "pinned-image acceptance", "SBOM", "security review", "build provenance"]
+}

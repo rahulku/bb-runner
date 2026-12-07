@@ -1,0 +1,7 @@
+{
+  "file": "generated-artifacts/bugsbuddy-runner-notice-review.tgz",
+  "sha256": "cbeaa7868e76da3af08c1bbb5116aeab3d8860d20234de73fb178663e6c9cedd",
+  "bytes": 1908488,
+  "completeRedistributionBundle": false,
+  "limitation": "Legal-review sidecar only. Original source archives remain in the ignored evidence directory; corresponding-source delivery is not established."
+}

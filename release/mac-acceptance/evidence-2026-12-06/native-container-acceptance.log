@@ -1,0 +1,71 @@
+TAP version 13
+# Subtest: pinned Kani image and host runner acceptance
+    # Subtest: installed image reports the pinned Kani version
+    ok 1 - installed image reports the pinned Kani version
+      ---
+      duration_ms: 447.190625
+      type: 'test'
+      ...
+    # Subtest: real execution inherits the global deadline and expired parents launch nothing
+    ok 2 - real execution inherits the global deadline and expired parents launch nothing
+      ---
+      duration_ms: 433.000125
+      type: 'test'
+      ...
+    # Subtest: owned crate builds and its existing test passes offline
+    ok 3 - owned crate builds and its existing test passes offline
+      ---
+      duration_ms: 2479.39475
+      type: 'test'
+      ...
+    # Subtest: automatic verification retains native success evidence
+    ok 4 - automatic verification retains native success evidence
+      ---
+      duration_ms: 2885.548291
+      type: 'test'
+      ...
+    # Subtest: owned divide-by-zero retains native failure evidence
+    ok 5 - owned divide-by-zero retains native failure evidence
+      ---
+      duration_ms: 5116.170875
+      type: 'test'
+      ...
+    # Subtest: a compiler rejection is not a bug finding
+    ok 6 - a compiler rejection is not a bug finding
+      ---
+      duration_ms: 824.619666
+      type: 'test'
+      ...
+    # Subtest: actual container user, mounts, root filesystem and network are restricted
+    ok 7 - actual container user, mounts, root filesystem and network are restricted
+      ---
+      duration_ms: 250.819583
+      type: 'test'
+      ...
+    # Subtest: timeout kills an owned sleeping container and cleanup removes it
+    ok 8 - timeout kills an owned sleeping container and cleanup removes it
+      ---
+      duration_ms: 10262.197417
+      type: 'test'
+      ...
+    # Subtest: all recorded containers were removed and original source was not modified
+    ok 9 - all recorded containers were removed and original source was not modified
+      ---
+      duration_ms: 480.790791
+      type: 'test'
+      ...
+    1..9
+ok 1 - pinned Kani image and host runner acceptance
+  ---
+  duration_ms: 23270.164917
+  type: 'test'
+  ...
+1..1
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 23321.921584

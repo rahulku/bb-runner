@@ -1,0 +1,450 @@
+{
+  "schema": "bugsbuddy.upstream-review-sources/1",
+  "fetchedAt": "2026-12-07T02:16:12.523Z",
+  "sources": [
+    {
+      "file": "upstream/arminbiere-cadical-rel-3.0.0-commit.json",
+      "url": "https://api.github.com/repos/arminbiere/cadical/commits/rel-3.0.0",
+      "bytes": 7385,
+      "sha256": "d5c1d7d327d48bdbc095a14e62f21eaecc72372c7a84e7d34a04de7e364ee0ea"
+    },
+    {
+      "file": "upstream/arminbiere-kissat-rel-4.0.1-commit.json",
+      "url": "https://api.github.com/repos/arminbiere/kissat/commits/rel-4.0.1",
+      "bytes": 18231,
+      "sha256": "f32b8e1cbc8d8fe3e6de2984a50e7499feb26ad96629c4ed73e711e8953423c5",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/cadical-3.0.0/LICENSE",
+      "url": "https://raw.githubusercontent.com/arminbiere/cadical/7b99c07f0bcab5824a5a3ce62c7066554017f641/LICENSE",
+      "bytes": 1643,
+      "sha256": "e6e43717e3412b8b8dde30581ff5ee4605ee7ade3d30972bb0d2124e67cb922c"
+    },
+    {
+      "file": "upstream/cbmc-6.10.0/LICENSE",
+      "url": "https://raw.githubusercontent.com/diffblue/cbmc/7483d0de40b2f39850f4f5ba5dd9c6e38f959e31/LICENSE",
+      "bytes": 1960,
+      "sha256": "858c0e744b9bab750f6b2801c6921db8c64076d90201977d6219666a75eba0f9",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/cbmc-6.10.0/source.tar.gz",
+      "url": "https://codeload.github.com/diffblue/cbmc/tar.gz/7483d0de40b2f39850f4f5ba5dd9c6e38f959e31",
+      "bytes": 9164900,
+      "sha256": "240dfa4e320f1eba635c62dd658197b1c90b61cef4593a1b8dc1e62c67b8714f",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/cbmc-6.11.0/LICENSE",
+      "url": "https://raw.githubusercontent.com/diffblue/cbmc/820ff0f555b43fb78e0cd9332e498461bd14244b/LICENSE",
+      "bytes": 1960,
+      "sha256": "858c0e744b9bab750f6b2801c6921db8c64076d90201977d6219666a75eba0f9",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/cbmc-6.11.0/source.tar.gz",
+      "url": "https://codeload.github.com/diffblue/cbmc/tar.gz/820ff0f555b43fb78e0cd9332e498461bd14244b",
+      "bytes": 9183662,
+      "sha256": "0660e6c8a7526db68113ffe39d3900fc279eb6890aa846b04e1a772888e6c925",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/debian-linux-libc-dev.html",
+      "url": "https://packages.debian.org/bookworm/linux-libc-dev",
+      "bytes": 14182,
+      "sha256": "8e178b3b92c8c343e032894877b7be8169a9f892106adc88c0f4d1d08dd0669b",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/debian-zlib-CVE-2023-45853.html",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2023-45853",
+      "bytes": 6221,
+      "sha256": "bcc6ee50179ee01a2eac4601e268b60fb49ed492e3c7ae78972a88c64c07681c",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/diffblue-cbmc-cbmc-6.10.0-commit.json",
+      "url": "https://api.github.com/repos/diffblue/cbmc/commits/cbmc-6.10.0",
+      "bytes": 13841,
+      "sha256": "c73864a59cb9ab03fbdce6ab5156ad800dd35b4a78c3ca28cb3372168fa49bf0",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/diffblue-cbmc-cbmc-6.11.0-commit.json",
+      "url": "https://api.github.com/repos/diffblue/cbmc/commits/cbmc-6.11.0",
+      "bytes": 10421,
+      "sha256": "0a6d107c6a1d78246adf5e6910644be65a6e3935311cfc71e2797107d7e232a2",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/entities-3.1.0/LICENSE",
+      "url": "https://raw.githubusercontent.com/nodable/val-parsers/ac48e7ea591da372be023a481875c747535812b3/LICENSE",
+      "bytes": 1064,
+      "sha256": "750cb3fb6362804957ef52caaf9b5c824015be44d494637330d7cd8834d31d40",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/entities-3.1.0/registry.json",
+      "url": "https://registry.npmjs.org/@nodable%2fentities/3.1.0",
+      "bytes": 2200,
+      "sha256": "cd4da47c204cb1f8e78e8e1d779df058edd1c079a3beac2d464e8ae37ad1ba8a",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kani/Cargo.lock",
+      "url": "https://raw.githubusercontent.com/model-checking/kani/0d2328a93f0e0ff66132d6bfa1a7d884877cf862/Cargo.lock",
+      "bytes": 72348,
+      "sha256": "c953c39f0ecf2c16f008bef74c86147222ae1f952621d60febe52441b7a2826d",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kani/LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/model-checking/kani/0d2328a93f0e0ff66132d6bfa1a7d884877cf862/LICENSE-APACHE",
+      "bytes": 9723,
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kani/LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/model-checking/kani/0d2328a93f0e0ff66132d6bfa1a7d884877cf862/LICENSE-MIT",
+      "bytes": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kani/scripts/check-cbmc-version.py",
+      "url": "https://raw.githubusercontent.com/model-checking/kani/0d2328a93f0e0ff66132d6bfa1a7d884877cf862/scripts/check-cbmc-version.py",
+      "bytes": 2288,
+      "sha256": "7723f41ee899fac8a7fc9a3519e8c0553c930c8cd4ec4ae080876a576e6ac5ce",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kani/scripts/setup/install_kissat.sh",
+      "url": "https://raw.githubusercontent.com/model-checking/kani/0d2328a93f0e0ff66132d6bfa1a7d884877cf862/scripts/setup/install_kissat.sh",
+      "bytes": 985,
+      "sha256": "d7f6fb4d3cae5a94144a54bf0bf07db9f174fad6db6a1ba70ad62f9fc86f1dd9",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kani/tools/build-kani/license-notes.txt",
+      "url": "https://raw.githubusercontent.com/model-checking/kani/0d2328a93f0e0ff66132d6bfa1a7d884877cf862/tools/build-kani/license-notes.txt",
+      "bytes": 1156,
+      "sha256": "cc498c984467d903297d661913abd73d799f89b1f982b1aecbb0f598db673198",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-100026.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-100026",
+      "bytes": 8934,
+      "sha256": "e34c48b829b581725f36f8c8d5e27b7598024f0c5186224b70a000aff5dfe3a3",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-138814.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-138814",
+      "bytes": 8067,
+      "sha256": "c51f00ccaa6d6ab41a27ee6330b443e37d71225f7cacc860489bf44ab0d1a7f7",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-138816.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-138816",
+      "bytes": 8343,
+      "sha256": "cabc204e378ece92724e63f5e0870fc8f8c4035d34bd06544c28c0cf5f32c3ec",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-139096.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-139096",
+      "bytes": 4327,
+      "sha256": "3ea634a6b30e26c309c46439eaff499cba1d743b63138b0cb258d4875f2d9370",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-139103.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-139103",
+      "bytes": 7662,
+      "sha256": "49aa07274529484b1868583b17d4d848531b3aa12595e46fd4378c0634a6bdfd",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-139112.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-139112",
+      "bytes": 7621,
+      "sha256": "182307930be9d82dae517aec3455adffe79a162b37b2583c0673bce6dd6923c4",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-139113.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-139113",
+      "bytes": 7005,
+      "sha256": "1c0b95abf86d44dbd1c301fa4801e1bca56bbcf0ce16616b93c4a420f0733ab6",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-139115.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-139115",
+      "bytes": 7613,
+      "sha256": "b566bb17d2c0ef62c0431657654309d6108bc25262a034ea8e689d87c4d003d3",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-139150.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-139150",
+      "bytes": 8567,
+      "sha256": "ac147915c8cd83726cad73a2cd7b440895169f357c3facd367ba766415cacf8a",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-139159.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-139159",
+      "bytes": 7529,
+      "sha256": "c1da266fc305b9fb940e470cbf581afda67febdd86f115bf30cf2f46018e9caa",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-139281.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-139281",
+      "bytes": 8287,
+      "sha256": "941d99283a55ff3de95962f45ff1af492727b62b8ef61a7f82730dc2dadc4758",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-139316.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-139316",
+      "bytes": 8215,
+      "sha256": "d22ee9b0dccee32d90f7f3d9e23aba601c3a57ba3bdebd04163833ba6b526006",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-139565.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-139565",
+      "bytes": 6294,
+      "sha256": "0dc911c464b18adcf0dcce2464b3f8eae2126f560107da3800ea6b8bfa94de02",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-139590.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-139590",
+      "bytes": 6511,
+      "sha256": "a794f31eeed58f3ac4fcc10f7ed648445236b37e71885a59c3a07ddd4017ceda",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-139801.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-139801",
+      "bytes": 8765,
+      "sha256": "e8a3f975bd21f427085a05873933f6e89499ec764b53ed361e2fb37f417627c2",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-143060.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-143060",
+      "bytes": 5924,
+      "sha256": "ba5f485a7909ec6a4c6da30018ab17a29e01b165a46e483d9bd107fc13a9cfa6",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-143150.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-143150",
+      "bytes": 8424,
+      "sha256": "4734cd1023a3e7e4f9c9e4443a3e9ce8c918e8cb8de2384d8fb9200f7e15b2f5",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-99287.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-99287",
+      "bytes": 5855,
+      "sha256": "fc91f76a63a479314dc923014b8de64d50b7ce0d1936601824fd098da12beada",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-99306.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-99306",
+      "bytes": 9493,
+      "sha256": "73ac6528b61058a24ad9349e6bccdef18c5377b83cbe2480b4290042faca2772",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-99310.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-99310",
+      "bytes": 8032,
+      "sha256": "52443cb90fe0e7c07b353dff778ab56af7a664b9f062f5bca870517676c965e8",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-99343.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-99343",
+      "bytes": 7714,
+      "sha256": "3372128766f054e6785aff299bbde79828a79a1b253d8849e53ab71f63abe236",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-99344.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-99344",
+      "bytes": 5647,
+      "sha256": "e0489e0556438de4e21546dcd0b80b61b15965c8b1d22dac15a990ffaa901351",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-99355.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-99355",
+      "bytes": 8613,
+      "sha256": "b3710c0d186f0c7a4aacc2b66dffffae2f4509c43c9a247f46a5033506fb838f",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-99362.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-99362",
+      "bytes": 9415,
+      "sha256": "91a4e1145394b9fa79efd2d39d2421acd1b5f6b816b652a026067d787110db41",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-99366.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-99366",
+      "bytes": 10056,
+      "sha256": "4b35f884b5f248b9530d4b36e278bab09d900f120c28bcac97fc316dbecf27f0",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-99441.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-99441",
+      "bytes": 7594,
+      "sha256": "058bee4dc041f2eb2d67a513c615d2d74cf74ced3db7bc5bd7cd9f1a53a70a9d",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-99460.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-99460",
+      "bytes": 10190,
+      "sha256": "f4ec1dd909ee4c6a20c850617f5c65c327bdce93efaf06b741331a6a759a5f58",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-99540.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-99540",
+      "bytes": 8196,
+      "sha256": "5855f242a0e135e9aaf3eeb009c3dc8fc336d1e1976573ef5f8ff18464c31786",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-99590.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-99590",
+      "bytes": 7659,
+      "sha256": "20bfd3a668babd020286cb8ad381a125b2e892e047cd77466d8d4ca97b9939c2",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-99676.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-99676",
+      "bytes": 7152,
+      "sha256": "1ba8551faffd7d6a6dd44904c632233c08b29603603f536a63d2d55d47faf4f4",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-99852.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-99852",
+      "bytes": 7876,
+      "sha256": "6d320085fbe2f19854e9ea9a598ac6567dc296bcf833373a7848471f1616602c",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-99890.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-99890",
+      "bytes": 8295,
+      "sha256": "5581fdb571a256ba82bf2ce97e3494cb2aa5b10290f7ed29fec4ee2416f650b4",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kernel-advisories/CVE-2026-99896.json",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-99896",
+      "bytes": 8008,
+      "sha256": "7319c3115af417e40a8e123def6b088b0c6bbc26b3f0c6e8202d8cb9eea2f221",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/kissat-4.0.1/LICENSE",
+      "url": "https://raw.githubusercontent.com/arminbiere/kissat/43f02cf3e992cb44653b35e5cb26f93281552ae0/LICENSE",
+      "bytes": 1171,
+      "sha256": "a792a1aaeac78521493ccec1bad4fe379a79b101f479c943883d8934c9b06fc0",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/minisat2/source.tar.gz",
+      "url": "https://deb.debian.org/debian/pool/main/m/minisat2/minisat2_2.2.1.orig.tar.gz",
+      "bytes": 44229,
+      "sha256": "e54afa3c192c1753bc8075c0c7e126d5c495d9066e3f90a2588091149ac9ca40"
+    },
+    {
+      "file": "upstream/openssl-20260825-advisory.txt",
+      "url": "https://openssl-library.org/news/secadv/20260825.txt",
+      "bytes": 20932,
+      "sha256": "eb8914d564766f1cbf1e5a77a4262bc07729c2d3dcb22d272041d6db61e5bd4e",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/openssl-20260929-advisory.txt",
+      "url": "https://openssl-library.org/news/secadv/20260929.txt",
+      "bytes": 34045,
+      "sha256": "2a6766a213b2dac48b4666aa54c39dbe3af96f73444081a4a25c1e3dc496aeb9",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/openssl-3.6-release-notes.html",
+      "url": "https://openssl-library.org/news/openssl-3.6-notes/",
+      "bytes": 52215,
+      "sha256": "54a2f4b0f84368720861a19c56f325a17d90db34266a239350bd7f5ae2943ea1",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/rust-lang-rustup-edbc831ce-commit.json",
+      "url": "https://api.github.com/repos/rust-lang/rustup/commits/edbc831ce",
+      "bytes": 5172,
+      "sha256": "70962b84d31acfcf1ee389be50235dc644c56f73198641bf6a160c3642ce1720",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/rustup/Cargo.lock",
+      "url": "https://raw.githubusercontent.com/rust-lang/rustup/edbc831cec44dc2858a4a4dce768c74361d027dc/Cargo.lock",
+      "bytes": 86830,
+      "sha256": "54984bb8dee04fb170789b9e48e985fa32b0c36498cdbf11a7150c0baab5b5f2",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/rustup/LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/rust-lang/rustup/edbc831cec44dc2858a4a4dce768c74361d027dc/LICENSE-APACHE",
+      "bytes": 10850,
+      "sha256": "8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/rustup/LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/rust-lang/rustup/edbc831cec44dc2858a4a4dce768c74361d027dc/LICENSE-MIT",
+      "bytes": 1071,
+      "sha256": "c9a75f18b9ab2927829a208fc6aa2cf4e63b8420887ba29cdb265d6619ae82d5",
+      "reusedSnapshot": true
+    },
+    {
+      "file": "upstream/tracing-tree/LICENSE-APACHE",
+      "url": "https://raw.githubusercontent.com/Nadrieril/tracing-tree/841286bfffd3c2200810244506cd127013dbeff9/LICENSE-APACHE",
+      "bytes": 11355,
+      "sha256": "c9c77d27bd737506eee1be90c11885fad935695714eafacd6725f41fff9ec8da"
+    },
+    {
+      "file": "upstream/tracing-tree/LICENSE-MIT",
+      "url": "https://raw.githubusercontent.com/Nadrieril/tracing-tree/841286bfffd3c2200810244506cd127013dbeff9/LICENSE-MIT",
+      "bytes": 1082,
+      "sha256": "d31139de68f7e19f9b32cd7de53dbb125b3c68522bbbb1d0c186c33112d34466"
+    },
+    {
+      "file": "upstream/ubuntu-linux-libc-dev.html",
+      "url": "https://packages.ubuntu.com/noble/linux-libc-dev",
+      "bytes": 11664,
+      "sha256": "06882d71abb83be29b4c581c2df088ea294b14eb59427078e56764bfcf23c44a",
+      "reusedSnapshot": true
+    }
+  ],
+  "limitation": "Exact source/notice snapshots do not prove build composition or fulfill corresponding-source delivery obligations."
+}

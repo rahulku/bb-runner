@@ -1,0 +1,47 @@
+TAP version 13
+# Subtest: local Docker adapters retain scoped/manual Rust and C/C++ compatibility
+    # Subtest: manual Rust harness retains its verdict and installed image ID
+    ok 1 - manual Rust harness retains its verdict and installed image ID
+      ---
+      duration_ms: 3176.82675
+      type: 'test'
+      ...
+    # Subtest: mixed manual proofs still refuse unsupported automatic function isolation
+    ok 2 - mixed manual proofs still refuse unsupported automatic function isolation
+      ---
+      duration_ms: 2539.216541
+      type: 'test'
+      ...
+    # Subtest: function scope checks the selected function, not the excluded defect
+    ok 3 - function scope checks the selected function, not the excluded defect
+      ---
+      duration_ms: 4263.590667
+      type: 'test'
+      ...
+    # Subtest: c native checks retain their verdict and installed image ID
+    ok 4 - c native checks retain their verdict and installed image ID
+      ---
+      duration_ms: 715.583916
+      type: 'test'
+      ...
+    # Subtest: cpp native checks retain their verdict and installed image ID
+    ok 5 - cpp native checks retain their verdict and installed image ID
+      ---
+      duration_ms: 911.612334
+      type: 'test'
+      ...
+    1..5
+ok 1 - local Docker adapters retain scoped/manual Rust and C/C++ compatibility
+  ---
+  duration_ms: 11752.13
+  type: 'test'
+  ...
+1..1
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11801.663042

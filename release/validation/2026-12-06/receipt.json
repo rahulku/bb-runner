@@ -1,0 +1,259 @@
+{
+  "schema": "bugsbuddy.runner-local-validation/1",
+  "imageId": "sha256:dd63b2692f5f545ec0c0f95be613a5753b13e317099c081ed3a40a316703c013",
+  "platform": "linux/amd64",
+  "startedAt": "2026-12-06T15:40:37.434Z",
+  "finishedAt": "2026-12-06T15:40:54.869Z",
+  "build": {
+    "command": "docker build --platform linux/amd64 --iidfile generated-artifacts/runner-validation/image.id --tag bugsbuddy-runner:acceptance lib/native-runner/kani-worker",
+    "cache": "BuildKit reused existing layers; not a cold or reproducible-build demonstration",
+    "base": "rust:1.85-bookworm@sha256:e51d0265072d2d9d5d320f6a44dde6b9ef13653b035098febd68cce8fa7c0bc4",
+    "dockerfileSha256": "5561aed667fe014d4973cc07ea91e258c0359189b5e05052758033efc3f07470",
+    "entrypointSha256": "2c7e696c9017909abfc2ccf34ea9440c3b5e0c3ca2028c33b5ed957e5f6f2fc7",
+    "suiteSha256": "9e256f13a0c621db730f0ba1d3573cadd94060056247dc0ba8101fdfffc9d3af",
+    "wrapperSha256": "4244c2d787ea0d29422f1a4d0b20a0ca9e0b26b5cee3451ce3b92adf8f3b1f6a"
+  },
+  "host": {
+    "dockerClient": "27.5.1",
+    "dockerServer": "27.5.1",
+    "node": "v24.22.3",
+    "pnpm": "10.26.1"
+  },
+  "offline": {
+    "tests": 13,
+    "passed": 13,
+    "strictNodeNextDeclarations": "passed",
+    "publicCompiledEsmImport": "passed",
+    "frozenInstall": "passed; existing packages, no lifecycle scripts"
+  },
+  "native": {
+    "subtests": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "operations": [
+      {
+        "source": "safe",
+        "operation": "probe",
+        "termination": "completed",
+        "exitCode": 0,
+        "evidenceIncomplete": false,
+        "checks": null
+      },
+      {
+        "source": "safe",
+        "operation": "build",
+        "termination": "completed",
+        "exitCode": 0,
+        "evidenceIncomplete": false,
+        "checks": null
+      },
+      {
+        "source": "safe",
+        "operation": "test",
+        "termination": "completed",
+        "exitCode": 0,
+        "evidenceIncomplete": false,
+        "checks": null
+      },
+      {
+        "source": "safe",
+        "operation": "verify",
+        "termination": "completed",
+        "exitCode": 0,
+        "evidenceIncomplete": false,
+        "checks": [
+          {
+            "name": "identity",
+            "status": "verified"
+          }
+        ]
+      },
+      {
+        "source": "bug",
+        "operation": "verify",
+        "termination": "error",
+        "exitCode": 1,
+        "evidenceIncomplete": false,
+        "checks": [
+          {
+            "name": "divide",
+            "status": "verified",
+            "propertyId": "divide.arithmetic_overflow.1"
+          },
+          {
+            "name": "divide",
+            "status": "verified",
+            "propertyId": "divide.division-by-zero.1"
+          },
+          {
+            "name": "divide",
+            "status": "failed",
+            "propertyId": "divide.assertion.1",
+            "counterexampleStatus": "partial",
+            "counterexampleReason": "Collected in a supplementary run of this harness. Only the recovered steps are shown. The trace is incomplete, contains unsupported values, or exceeded display limits."
+          }
+        ]
+      },
+      {
+        "source": "compile-error",
+        "operation": "build",
+        "termination": "error",
+        "exitCode": 101,
+        "evidenceIncomplete": false,
+        "checks": null
+      }
+    ],
+    "traceLimitation": "The failed divide property is native evidence. Its supplementary counterexample remains partial, has no recovered input list and is not an exact input replay."
+  },
+  "isolation": {
+    "user": "1000:1000",
+    "network": "none",
+    "readonlyRootfs": true,
+    "capDrop": [
+      "ALL"
+    ],
+    "securityOpt": [
+      "no-new-privileges"
+    ],
+    "nanoCpus": 2000000000,
+    "memory": 4294967296,
+    "memorySwap": 4294967296,
+    "pidsLimit": 256,
+    "tmpfs": {
+      "/tmp": "rw,noexec,nosuid,nodev,size=128m",
+      "/workspace": "rw,exec,nosuid,nodev,size=2g,mode=1777"
+    },
+    "inContainerChecks": [
+      "UID 1000",
+      "read-only source",
+      "read-only root",
+      "NoNewPrivs=1",
+      "CapEff=0",
+      "no external route"
+    ],
+    "sourceBefore": {
+      "bug/Cargo.toml": "fc06f1745d0c116024a1f2c85066692c707aa0fead132ab7813b508cbba92ee2",
+      "bug/src/lib.rs": "8fb4cc9ae4b1b8ac0abe0a355a5403ad21ba2fb8dec62677ddc4a96a0561f2d6",
+      "compile-error/Cargo.toml": "e1fd49f6b80b44b2ab1f2bf80f838a1bdc4c8008a68ca2cc8d34e2c16cafa46b",
+      "compile-error/src/lib.rs": "6b61c136574bfb2d1fa8fe59ab3da54776ac4c76c98e4c7b6e38dbc3410e7a14",
+      "safe/Cargo.toml": "7595ae34afd18f3d5def1f503fcbf6614e79d97393acb9ef0b3d63416c529a9f",
+      "safe/src/lib.rs": "f2f3f9148dcd4fdadb3769c6f29044f05269dae747fcea8573f0a43d5c4949cb"
+    },
+    "sourceAfter": {
+      "bug/Cargo.toml": "fc06f1745d0c116024a1f2c85066692c707aa0fead132ab7813b508cbba92ee2",
+      "bug/src/lib.rs": "8fb4cc9ae4b1b8ac0abe0a355a5403ad21ba2fb8dec62677ddc4a96a0561f2d6",
+      "compile-error/Cargo.toml": "e1fd49f6b80b44b2ab1f2bf80f838a1bdc4c8008a68ca2cc8d34e2c16cafa46b",
+      "compile-error/src/lib.rs": "6b61c136574bfb2d1fa8fe59ab3da54776ac4c76c98e4c7b6e38dbc3410e7a14",
+      "safe/Cargo.toml": "7595ae34afd18f3d5def1f503fcbf6614e79d97393acb9ef0b3d63416c529a9f",
+      "safe/src/lib.rs": "f2f3f9148dcd4fdadb3769c6f29044f05269dae747fcea8573f0a43d5c4949cb"
+    }
+  },
+  "timeout": {
+    "observedRunning": true,
+    "timedOut": true,
+    "removedBeforeFallbackCleanup": true,
+    "allRecordedContainersRemoved": true
+  },
+  "sbom": {
+    "tool": "Syft 1.24.0",
+    "format": "SPDX-2.3",
+    "scope": "squashed image",
+    "packages": 419,
+    "debianPackages": 416,
+    "noAssertionLicenseEntries": 44,
+    "sha256": "eedc603f4512ef09ff64e6dc911e25e7e836a43d3ad4157bf3442495b0bf2f7b",
+    "limitations": [
+      "Automatic catalog did not inventory Kani 0.68.0, its bundled CBMC 6.11.0/Kissat or the effective nightly toolchain; see separate observed toolchain/notice inventory.",
+      "Not a completed redistribution inventory or legal approval."
+    ],
+    "scratch": "Initial Syft attempt failed because /tmp filled; explicit rerun used workspace TMPDIR. Runner sandbox limits were unchanged."
+  },
+  "vulnerabilities": {
+    "tool": "Trivy 0.61.1",
+    "database": {
+      "Version": 2,
+      "NextUpdate": "2026-12-07T13:05:18.395091513Z",
+      "UpdatedAt": "2026-12-06T13:05:18.395091984Z",
+      "DownloadedAt": "2026-12-06T15:37:25.9047099Z"
+    },
+    "createdAt": "2026-12-06T15:38:32.134211805Z",
+    "sha256": "532f519000ff4a528716c60d8fd67e00f5730ae09efe2f7e6b0da8fa1248f5f5",
+    "reportedPackageVulnerabilityOccurrences": {
+      "HIGH": 2780,
+      "LOW": 3121,
+      "MEDIUM": 8451,
+      "UNKNOWN": 365,
+      "CRITICAL": 231
+    },
+    "distinctAdvisoryIds": 9597,
+    "reportedOccurrencesWithFixAvailable": {
+      "HIGH": 2133,
+      "UNKNOWN": 44,
+      "LOW": 1517,
+      "MEDIUM": 6146,
+      "CRITICAL": 209
+    },
+    "examples": [
+      {
+        "id": "CVE-2026-109518",
+        "package": "apt",
+        "installed": "2.6.1",
+        "fixAvailable": "2.6.2",
+        "severity": "HIGH",
+        "title": "apt: apt: Remote code execution via hard link reuse during package download retries"
+      },
+      {
+        "id": "CVE-2026-5773",
+        "package": "curl",
+        "installed": "7.88.1-10+deb12u12",
+        "fixAvailable": "7.88.1-10+deb12u15",
+        "severity": "HIGH",
+        "title": "curl: libcurl: Wrong file transfer due to incorrect SMB connection reuse"
+      },
+      {
+        "id": "CVE-2025-53014",
+        "package": "imagemagick",
+        "installed": "8:6.9.11.60+dfsg-1.6+deb12u2",
+        "fixAvailable": "8:6.9.11.60+dfsg-1.6+deb12u4",
+        "severity": "CRITICAL",
+        "title": "ImageMagick: ImageMagick Heap Buffer Overflow"
+      },
+      {
+        "id": "CVE-2025-53101",
+        "package": "imagemagick",
+        "installed": "8:6.9.11.60+dfsg-1.6+deb12u2",
+        "fixAvailable": "8:6.9.11.60+dfsg-1.6+deb12u4",
+        "severity": "CRITICAL",
+        "title": "ImageMagick: ImageMagick Stack Buffer Overflow"
+      }
+    ],
+    "assessment": "Release blocked: findings are scanner reports, not confirmed exploits. No exceptions accepted, no fixes applied; a fixed-version field does not mean installed software was patched. Empty Cargo result lists do not establish bundled solver or nightly security."
+  },
+  "archive": {
+    "objectPath": "/objects/runner-validation/2026-12-06/21a285f4d6873f546d3490ee23258cc1e8cd57a700e8b6eaaa0386262db4dda8.tar.gz",
+    "relativeTo": "configured PRIVATE_OBJECT_DIR, not the finding-source API",
+    "sha256": "21a285f4d6873f546d3490ee23258cc1e8cd57a700e8b6eaaa0386262db4dda8",
+    "bytes": 11438371,
+    "generation": "1796571696237783",
+    "private": true,
+    "readbackSha256Verified": true
+  },
+  "publication": {
+    "approved": false,
+    "externalRepositoryCreated": false,
+    "registryPush": false,
+    "packagePublication": false,
+    "publicCrateBatch": false,
+    "aiCalls": false,
+    "automaticAcceptanceRetries": false,
+    "remainingGates": [
+      "security remediation or explicit reviewed exceptions",
+      "complete SBOM/toolchain and redistribution obligations",
+      "wrapper license and ownership",
+      "destination and exact release approval",
+      "signed build/source provenance and approved registry digest",
+      "broader release-specific compatibility outside this focused owned Kani acceptance"
+    ]
+  }
+}

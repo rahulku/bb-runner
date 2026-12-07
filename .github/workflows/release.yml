@@ -1,0 +1,300 @@
+name: Runner release candidate
+run-name: Runner ${{ inputs.version }} — publish=${{ inputs.publish }}
+
+# Standalone runner repository workflow. No automatic push/tag/PR trigger.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version without v, for example 0.1.0
+        type: string
+        required: true
+      namespace:
+        description: Approved Docker Hub namespace; optional for candidate-only runs
+        type: string
+        default: ""
+      publish:
+        description: Request protected publication after candidate checks
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: runner-release-${{ inputs.version }}
+  cancel-in-progress: false
+
+jobs:
+  policy:
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.policy.outputs.version }}
+      namespace: ${{ steps.policy.outputs.namespace }}
+      publish: ${{ steps.policy.outputs.publish }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24"
+      - name: Validate input and fail closed on incomplete publication approval
+        id: policy
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+          RELEASE_NAMESPACE: ${{ inputs.namespace }}
+          RELEASE_PUBLISH: ${{ inputs.publish }}
+        run: node scripts/release-policy.mjs check
+
+  candidate:
+    needs: policy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      KANI_WORKER_IMAGE: bugsbuddy-runner-kani:candidate
+      CBMC_WORKER_IMAGE: bugsbuddy-runner-cbmc:candidate
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
+        with:
+          version: 10.26.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm test
+      - name: Check standalone public declarations
+        run: pnpm exec tsc --noEmit --strict --module NodeNext --moduleResolution NodeNext --target ES2022 tests/consumer.ts
+      - name: Install OCI transport
+        run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends skopeo
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+      - name: Build both OCI candidates with SBOM and provenance, without pushing
+        env:
+          VERSION: ${{ needs.policy.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p generated-artifacts/release
+          for tool in kani cbmc; do
+            docker buildx build \
+              --platform linux/amd64 \
+              --provenance=mode=max --sbom=true \
+              --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+              --label "org.opencontainers.image.version=$VERSION" \
+              --metadata-file "generated-artifacts/release/$tool-build.json" \
+              --output "type=oci,tar=false,dest=generated-artifacts/$tool.oci" \
+              "$tool-worker"
+            node scripts/release-oci.mjs "generated-artifacts/$tool.oci" generated-artifacts/release "$tool"
+            # Load only amd64 for local execution. The original OCI archive
+            # retains the SBOM/provenance manifests for exact later publication.
+            skopeo copy --override-os linux --override-arch amd64 \
+              "oci:generated-artifacts/$tool.oci" \
+              "docker-daemon:bugsbuddy-runner-$tool:candidate"
+            docker image inspect "bugsbuddy-runner-$tool:candidate" \
+              > "generated-artifacts/release/$tool-installed.json"
+            tar -cf "generated-artifacts/release/$tool.oci.tar" -C "generated-artifacts/$tool.oci" .
+            rm -rf "generated-artifacts/$tool.oci"
+            docker buildx prune --all --force
+          done
+      - name: Run native Rust acceptance and shared Rust/C/C++ compatibility
+        run: |
+          set -euo pipefail
+          pnpm test:container "$(docker image inspect "$KANI_WORKER_IMAGE" --format '{{.Id}}')"
+          pnpm test:local | tee generated-artifacts/release/local-compatibility.tap
+          cp generated-artifacts/container-acceptance.tap generated-artifacts/container-evidence.json generated-artifacts/release/
+      - name: Scan the Rust candidate, retaining all findings
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          version: v0.77.0
+          image-ref: bugsbuddy-runner-kani:candidate
+          format: json
+          output: generated-artifacts/release/kani-trivy.json
+          exit-code: "0"
+          ignore-unfixed: false
+          scanners: vuln
+          cache-dir: ${{ runner.temp }}/trivy-cache
+      - name: Scan the C/C++ candidate, retaining all findings
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          version: v0.77.0
+          image-ref: bugsbuddy-runner-cbmc:candidate
+          format: json
+          output: generated-artifacts/release/cbmc-trivy.json
+          exit-code: "0"
+          ignore-unfixed: false
+          scanners: vuln
+          cache-dir: ${{ runner.temp }}/trivy-cache
+      - name: Bind source and candidate checksums for reviewer inspection
+        env:
+          VERSION: ${{ needs.policy.outputs.version }}
+        run: |
+          set -euo pipefail
+          node scripts/release-policy.mjs fingerprint > generated-artifacts/release/source-fingerprint.txt
+          printf '%s\n' "$GITHUB_SHA" > generated-artifacts/release/source-revision.txt
+          printf '%s\n' "$VERSION" > generated-artifacts/release/version.txt
+          cp release/publication-approval.json release/NOTICES.md generated-artifacts/release/
+          cd generated-artifacts/release
+          sha256sum -- *.tar *.json *.tap *.md *.txt > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: runner-candidate
+          path: generated-artifacts/release/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Retain small records for clean-host verification
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: runner-candidate-records
+          path: |
+            generated-artifacts/release/*.json
+            generated-artifacts/release/*.tap
+            generated-artifacts/release/*.txt
+            generated-artifacts/release/*.md
+          if-no-files-found: error
+          retention-days: 7
+      - name: Preserve native failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: runner-candidate-failure
+          path: |
+            generated-artifacts/container-*.*
+            generated-artifacts/release/*-build.json
+            generated-artifacts/release/*.tap
+          if-no-files-found: ignore
+
+  publish:
+    needs: [policy, candidate]
+    if: needs.policy.outputs.publish == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    # Configure required reviewers, prevent self-review and restrict this
+    # environment to release tags BEFORE enabling publication in the policy.
+    environment: dockerhub-release
+    outputs:
+      kani: ${{ steps.push.outputs.kani }}
+      cbmc: ${{ steps.push.outputs.cbmc }}
+    env:
+      NAMESPACE: ${{ needs.policy.outputs.namespace }}
+      VERSION: ${{ needs.policy.outputs.version }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24"
+      - name: Recheck committed policy before accessing registry credentials
+        env:
+          RELEASE_VERSION: ${{ needs.policy.outputs.version }}
+          RELEASE_NAMESPACE: ${{ needs.policy.outputs.namespace }}
+          RELEASE_PUBLISH: "true"
+        run: node scripts/release-policy.mjs check
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: runner-candidate
+          path: generated-artifacts/candidate
+      - name: Verify the candidate belongs to this source and workflow version
+        run: |
+          set -euo pipefail
+          (cd generated-artifacts/candidate && sha256sum --check SHA256SUMS)
+          test "$(cat generated-artifacts/candidate/source-revision.txt)" = "$GITHUB_SHA"
+          test "$(cat generated-artifacts/candidate/version.txt)" = "$VERSION"
+          test "$(cat generated-artifacts/candidate/source-fingerprint.txt)" = "$(node scripts/release-policy.mjs fingerprint)"
+      - name: Install OCI transport
+        run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends skopeo
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Push the tested OCI archives, without rebuilding or dropping attestations
+        id: push
+        run: |
+          set -euo pipefail
+          # Preflight BOTH destinations before the first push. Fail on
+          # unavailable/non-public repositories or existing version tags.
+          for tool in kani cbmc; do
+            repository="$NAMESPACE/$tool-worker"
+            curl --fail --silent --show-error \
+              "https://hub.docker.com/v2/repositories/$repository/" | jq -e '.is_private == false'
+            status="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+              "https://hub.docker.com/v2/repositories/$repository/tags/$VERSION/")"
+            test "$status" = "404"
+          done
+          for tool in kani cbmc; do
+            repository="$NAMESPACE/$tool-worker"
+            skopeo copy --all --preserve-digests \
+              --authfile "$HOME/.docker/config.json" \
+              --digestfile "generated-artifacts/candidate/$tool-registry-digest.txt" \
+              "oci-archive:generated-artifacts/candidate/$tool.oci.tar" \
+              "docker://docker.io/$repository:$VERSION"
+            digest="$(cat "generated-artifacts/candidate/$tool-registry-digest.txt")"
+            [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+            printf '%s=%s@%s\n' "$tool" "docker.io/$repository" "$digest" >> "$GITHUB_OUTPUT"
+            printf '%s@%s\n' "docker.io/$repository" "$digest" >> "$GITHUB_STEP_SUMMARY"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: runner-publication-receipts
+          path: generated-artifacts/candidate/*-registry-digest.txt
+          if-no-files-found: ignore
+
+  verify-published:
+    needs: [policy, publish]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
+        with:
+          version: 10.26.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: runner-candidate-records
+          path: generated-artifacts/candidate
+          # OCI archives are not needed on the clean pull-verification host.
+      - name: Pull the published digests on a clean host and compare executable identities
+        env:
+          KANI_REFERENCE: ${{ needs.publish.outputs.kani }}
+          CBMC_REFERENCE: ${{ needs.publish.outputs.cbmc }}
+        run: |
+          set -euo pipefail
+          for tool in kani cbmc; do
+            if [ "$tool" = kani ]; then reference="$KANI_REFERENCE"; else reference="$CBMC_REFERENCE"; fi
+            docker pull --platform linux/amd64 "$reference"
+            docker image inspect "$reference" > "generated-artifacts/candidate/$tool-pulled.json"
+            # Installed image IDs can differ across Docker image stores.
+            # Compare the executable filesystem/configuration, not an index
+            # digest to a configuration digest.
+            diff <(jq -S '.[0] | {Architecture,Os,Config,RootFS}' "generated-artifacts/candidate/$tool-installed.json") \
+                 <(jq -S '.[0] | {Architecture,Os,Config,RootFS}' "generated-artifacts/candidate/$tool-pulled.json")
+            actual="$(docker image inspect "$reference" --format '{{.Id}}')"
+            printf '%s_WORKER_IMAGE=%s\n' "${tool^^}" "$actual" >> "$GITHUB_ENV"
+          done
+      - name: Verify the registry-delivered images through the host library
+        run: |
+          set -euo pipefail
+          pnpm test:container "$KANI_WORKER_IMAGE"
+          pnpm test:local | tee generated-artifacts/published-compatibility.tap
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: runner-published-acceptance
+          path: |
+            generated-artifacts/container-*.*
+            generated-artifacts/published-compatibility.tap
+          if-no-files-found: ignore
+# No npm publication, latest tag, repository creation or service-default change.
