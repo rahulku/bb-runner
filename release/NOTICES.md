@@ -28,10 +28,11 @@ The assembled material remains **for review, not an approved source offer**.
 Exact static-library composition, any relinking requirements, durable public
 delivery and security acceptance must not be inferred from successful collection.
 Seven native-client source crates and the pinned Cargo source were also retained.
-One concrete provenance difference remains: the reported Cargo revision's lock
-selects `libgit2-sys` 0.18.7+1.9.6, whereas the retained binary reports sys wrapper
-0.21.0 with native libgit2 1.9.6. Both observations are preserved; the material
-does not claim that this lock reproduces the installed binary.
+The earlier Cargo wrapper-mismatch claim was a comparison error: the printed
+`sys:0.21.0` is git2's package version, which matches the Cargo source lock.
+The separate libgit2-sys package is 0.18.7+1.9.6 and the native version is 1.9.6.
+See [the clarification](redistribution-material/CARGO-VERSION-CLARIFICATION.md).
+This resolves that specific mismatch, not complete binary/source correspondence.
 
 This is a review inventory, not a relicensing notice or a completed image SBOM.
 The wrapper's MIT license is approved. Do not publish before the owning team

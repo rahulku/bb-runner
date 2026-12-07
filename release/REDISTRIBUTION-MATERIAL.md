@@ -110,12 +110,12 @@ libraries absent from the OS inventory, including the actual vendored libgit2
 source. Native crate sources/notices are retained separately and do not silently
 change the three-lockfile platform analysis. Complete linker/feature flags and
 downstream-patch/relinking sufficiency are still not certified.
-The retained runtime reports libgit2 1.9.6 with sys wrapper 0.21.0; the pinned
-Cargo snapshot's lock selects `libgit2-sys` 0.18.7+1.9.6. This difference is
-recorded as unresolved source/build provenance, not silently explained away.
-The Rust compiler repository's own lockfile also did not reproduce the retained
-native-client version set. Authoritative build/vendor records are needed to
-establish exact correspondence; collection alone cannot supply them.
+The retained runtime reports libgit2 1.9.6 and `sys:0.21.0`. That printed field
+actually comes from the **git2** crate, not libgit2-sys. The pinned Cargo lock
+selects git2 0.21.0 and libgit2-sys 0.18.7+1.9.6: these observations agree.
+The earlier wrapper-mismatch claim compared different packages and is withdrawn;
+see [the source-level clarification](redistribution-material/CARGO-VERSION-CLARIFICATION.md).
+Version agreement still does not prove complete binary composition or build flags.
 
 Review `BUNDLE-STATUS.json`, platform exclusions and source-composition
 limitations. Before distributing binaries, establish durable public notice and

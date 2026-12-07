@@ -14,6 +14,37 @@ import tomllib
 import urllib.request
 
 
+def compare_runtime(lock, text):
+    """Cargo's sys label calls git2::Version::crate_version, not libgit2-sys."""
+    match = re.search(r"libgit2:\s+(\S+)\s+\(sys:([^\s)]+)", text)
+    if not match:
+        raise ValueError("Missing retained libgit2 version evidence")
+    packages = lock["package"]
+    git2 = [p for p in packages if p["name"] == "git2"]
+    native = [p for p in packages if p["name"] == "libgit2-sys"]
+    if len(git2) != 1 or len(native) != 1:
+        raise ValueError("Expected unambiguous git2 and libgit2-sys lock entries")
+    runtime = {
+        "libgit2Version": match[1], "git2CrateVersion": match[2],
+        "printedSysVersion": match[2], "printedSysPackage": "git2",
+        "sourceLockGit2Version": git2[0]["version"],
+        "sourceLockLibgit2SysVersion": native[0]["version"],
+        "interpretation": "Cargo calls git2::Version::crate_version(); its CARGO_PKG_VERSION belongs to git2 despite the sys label and misleading upstream comment.",
+    }
+    qualifications = []
+    for component, expected, observed in (
+            ("git2", git2[0]["version"], match[2]),
+            ("libgit2", native[0]["version"].partition("+")[2], match[1])):
+        if not expected or expected != observed:
+            qualifications.append({
+                "status": "source-lock-runtime-version-mismatch",
+                "component": component, "sourceLockVersion": expected or None,
+                "observedVersion": observed,
+                "explanation": "Compare package identities separately; agreement does not establish complete binary composition."})
+    runtime["versionComparison"] = "matched" if not qualifications else "mismatched"
+    return runtime, qualifications
+
+
 def collect(pinned, output, runtime_evidence=None):
     receipt = json.loads((pinned / "pinned-sources.json").read_text())
     cargo = next(s for s in receipt["sources"] if s["project"] == "cargo")
@@ -66,26 +97,36 @@ def collect(pinned, output, runtime_evidence=None):
         raise ValueError("Bundled libgit2 native source not retained")
     qualifications = []
     runtime = None
+    version_producer = None
     if runtime_evidence:
         runtime_bytes = runtime_evidence.read_bytes()
         (output / "runtime-version-evidence.txt").write_bytes(runtime_bytes)
         text = runtime_bytes.decode()
-        match = re.search(r"libgit2:\s+(\S+)\s+\(sys:([^\s)]+)", text)
-        if not match:
-            raise ValueError("Missing retained libgit2 version evidence")
-        runtime = {"libgit2Version": match[1], "libgit2SysVersion": match[2],
-                   "evidenceFile": "runtime-version-evidence.txt",
+        runtime, qualifications = compare_runtime(lock, text)
+        runtime.update({"evidenceFile": "runtime-version-evidence.txt",
                    "sha256": hashlib.sha256(runtime_bytes).hexdigest(),
-                   "basis": "Retained historical verbose probe; current copied-file comparison is supplied separately."}
-        if git["version"].split("+")[0] != match[2]:
-            qualifications.append({
-                "status": "source-lock-wrapper-version-mismatch",
-                "component": "libgit2-sys", "sourceLockVersion": git["version"],
-                "observedWrapperVersion": match[2], "observedNativeVersion": match[1],
-                "explanation": "The native base version agrees, but wrapper metadata differs. Do not claim this source lock reproduces the binary or silently treat it as exact build composition."})
-    report = {"schema": "bugsbuddy.bundled-client-source-material/1",
+                   "basis": "Retained historical verbose probe; current copied-file comparison is supplied separately."})
+        package = next(p for p in lock["package"] if p["name"] == "git2")
+        if package.get("source") != "registry+https://github.com/rust-lang/crates.io-index":
+            raise ValueError("Unrecognized git2 version-producer source")
+        filename = "git2-" + package["version"] + ".crate"
+        cached = output / filename
+        url = "https://static.crates.io/crates/git2/" + filename
+        if cached.exists():
+            data = cached.read_bytes()
+        else:
+            with urllib.request.urlopen(url, timeout=60) as response:
+                data = response.read(8 * 1024 * 1024 + 1)
+        if len(data) > 8 * 1024 * 1024 or hashlib.sha256(data).hexdigest() != package["checksum"]:
+            raise ValueError("git2 version-producer source checksum/size mismatch")
+        cached.write_bytes(data)
+        version_producer = {"name": "git2", "version": package["version"],
+                            "file": filename, "url": url, "bytes": len(data),
+                            "sha256": package["checksum"]}
+    report = {"schema": "bugsbuddy.bundled-client-source-material/2",
               "cargoSource": cargo, "lockSha256": hashlib.sha256(lock_data).hexdigest(),
               "sources": records, "redistributionApproved": False,
+              "versionProducerSource": version_producer,
               "runtimeEvidence": runtime, "remainingSourceQualifications": qualifications,
               "limitation": "Conservative native source crates, not proof of exact compiled features, local patches, complete link composition or static relinking sufficiency."}
     (output / "bundled-client-sources.json").write_text(json.dumps(report, indent=2) + "\n")

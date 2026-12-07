@@ -98,7 +98,8 @@ def assemble(candidate, evidence, standalone, output, payload):
              sources / "pinned" / source["file"], source["sha256"])
     copy(candidate / "pinned-sources/pinned-sources.json", docs / "evidence/pinned-sources.json")
     client = json.loads((candidate / "bundled-client-sources/bundled-client-sources.json").read_text())
-    for source in client["sources"]:
+    for source in client["sources"] + ([client["versionProducerSource"]]
+                                     if client.get("versionProducerSource") else []):
         archive = candidate / "bundled-client-sources" / source["file"]
         copy(archive, sources / "bundled-client" / source["file"], source["sha256"])
         with tarfile.open(archive) as packaged:
@@ -118,6 +119,9 @@ def assemble(candidate, evidence, standalone, output, payload):
          sources / "bundled-client/Cargo.lock", client["lockSha256"])
     copy(candidate / "bundled-client-sources/bundled-client-sources.json",
          docs / "evidence/bundled-client-sources.json")
+    copy(pathlib.Path(__file__).parent.parent /
+         "release/redistribution-material/CARGO-VERSION-CLARIFICATION.md",
+         docs / "evidence/CARGO-VERSION-CLARIFICATION.md")
     if client.get("runtimeEvidence"):
         runtime = client["runtimeEvidence"]
         copy(candidate / "bundled-client-sources" / runtime["evidenceFile"],
@@ -205,9 +209,11 @@ the exact bundled Cargo source lock, including libgit2's actual native source.
 The source archive also retains these crates and the pinned full Cargo source.
 This improves source coverage but does not reconstruct compiled feature or
 linker flags, prove absence of downstream patches, or certify relinking sufficiency.
-Any source-lock/runtime wrapper-version mismatch is retained in
-`evidence/bundled-client-sources.json` and `BUNDLE-STATUS.json`; matching the
-native base version is not proof of exact binary/source correspondence.
+Cargo's printed `sys:` value is the git2 package version, not libgit2-sys.
+Those package identities are compared separately in
+`evidence/bundled-client-sources.json`; see the accompanying
+`evidence/CARGO-VERSION-CLARIFICATION.md`. Real version mismatches are retained
+in `BUNDLE-STATUS.json`. Agreement is not proof of complete binary composition.
 
 The platform graph intentionally retains all features and dev/build edges.
 Only provably false platform edges are removed. Its excluded packages are

@@ -13,9 +13,33 @@ def load(name):
 
 GRAPH = load("cargo-notice-reachability")
 SOURCES = load("collect-os-sources")
+CLIENT = load("collect-bundled-client-sources")
 
 
 class SourceMaterialTests(unittest.TestCase):
+    def test_cargo_sys_label_is_git2_not_libgit2_sys(self):
+        lock = {"package": [
+            {"name": "git2", "version": "0.21.0"},
+            {"name": "libgit2-sys", "version": "0.18.7+1.9.6"}]}
+        runtime, gaps = CLIENT.compare_runtime(
+            lock, "libgit2: 1.9.6 (sys:0.21.0 vendored)")
+        self.assertEqual(gaps, [])
+        self.assertEqual(runtime["printedSysPackage"], "git2")
+        self.assertEqual(runtime["git2CrateVersion"], "0.21.0")
+        self.assertEqual(runtime["versionComparison"], "matched")
+        for text, component in [
+            ("libgit2: 1.9.6 (sys:0.22.0 vendored)", "git2"),
+            ("libgit2: 1.9.5 (sys:0.21.0 vendored)", "libgit2"),
+        ]:
+            runtime, gaps = CLIENT.compare_runtime(lock, text)
+            self.assertEqual(runtime["versionComparison"], "mismatched")
+            self.assertEqual([g["component"] for g in gaps], [component])
+        for broken in ({"package": []}, {"package": lock["package"] * 2}):
+            with self.assertRaises(ValueError):
+                CLIENT.compare_runtime(broken, "libgit2: 1.9.6 (sys:0.21.0 vendored)")
+        with self.assertRaises(ValueError):
+            CLIENT.compare_runtime(lock, "no retained version")
+
     def test_platform_cfgs_are_conservative(self):
         for condition, expected in [
             ("cfg(unix)", True), ("cfg(windows)", False),

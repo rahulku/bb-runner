@@ -7,19 +7,28 @@
   "candidateRun": "https://github.com/rahulku/bb-runner/actions/runs/47874454432",
   "sourceRevision": "8e7a36e9ba0faea4ffd3713c7fd79233695d7c4b",
   "sourceFingerprint": "sha256:e98d83a305b348685583605868868cfc2da97d9a87f58e0cc1125655fd1949cd",
-  "materialDirectory": "generated-artifacts/bugsbuddy-runner-prepared-material-0.1.0",
+  "materialDirectory": "generated-artifacts/bugsbuddy-runner-reviewed-material-0.1.0",
+  "supersedes": "The earlier material receipt's libgit2-sys mismatch claim compared different package identities. Corrected assets use the corrected suffix; earlier assets are historical.",
+  "versionClarification": {
+    "printedSysPackage": "git2",
+    "git2Version": "0.21.0",
+    "libgit2SysVersion": "0.18.7+1.9.6",
+    "nativeLibgit2Version": "1.9.6",
+    "versionComparison": "matched",
+    "completeBinaryCompositionEstablished": false
+  },
   "archives": [
     {
-      "file": "bugsbuddy-runner-0.1.0-notices.zip",
-      "bytes": 5795265,
-      "sha256": "4240767f7ee6e62445f0cbb89fa76ab49430768b77c6fc48c4052cd7d127ee6b",
-      "internalManifestFiles": 1463
+      "file": "bugsbuddy-runner-0.1.0-notices-corrected.zip",
+      "bytes": 5801839,
+      "sha256": "5bbdeba607860c9f3d950d696d4d79b078d246f30f47bf439fa18093284191d8",
+      "internalManifestFiles": 1466
     },
     {
-      "file": "bugsbuddy-runner-0.1.0-sources.tar",
-      "bytes": 1261250560,
-      "sha256": "1001bda7b918956c81d391acae5c1040c6f16dbb829de655ff7284df646bafac",
-      "internalManifestFiles": 1168
+      "file": "bugsbuddy-runner-0.1.0-sources-corrected.tar",
+      "bytes": 1261496320,
+      "sha256": "2d65374d5644002314d0bf0e76f5ee054072f7e381a96283b39a4bd8a7731b7b",
+      "internalManifestFiles": 1169
     }
   ],
   "scope": {
@@ -38,7 +47,6 @@
   },
   "remainingRequirements": [
     "Distributor review of notices, scope exclusions and fs_at reference-license disclosure.",
-    "Resolve or review the libgit2-sys provenance difference: the reported Cargo revision's source lock selects 0.18.7+1.9.6, while the retained binary reports wrapper 0.21.0 with native libgit2 1.9.6. Matching the native version is not exact build correspondence.",
     "Confirm exact bundled static-library composition/source and any relinking requirements.",
     "Provide durable public HTTPS notice/source delivery alongside the approved binaries.",
     "Complete separate security acceptance and exact release approval."
