@@ -1,7 +1,7 @@
 {
   "schema": "bugsbuddy.runner-publication-approval/1",
-  "enabled": true,
-  "version": "0.1.0",
+  "enabled": false,
+  "version": null,
   "namespace": "rahulskumar",
   "sourceFingerprint": "sha256:3c8fd9b72f1138360445768d2bc85fff9852299100042584f357b4f9d84d2568",
   "redistribution": {
@@ -13,5 +13,6 @@
     "reviewed": true,
     "knownLimitationsAccepted": true,
     "reviewUrl": "https://github.com/rahulku/bb-runner/blob/main/release/security-hardening/release-review/README.md"
-  }
+  },
+  "approvedSourceSha256": null
 }

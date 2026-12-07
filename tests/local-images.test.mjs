@@ -1,25 +1,26 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { workerImages, LOCAL_WORKER_IMAGES } from "../dist/worker-config.js";
+import { workerImages, LOCAL_WORKER_IMAGES, PUBLISHED_WORKER_IMAGES } from "../dist/worker-config.js";
 import { IMAGES, setupWorker, doctor } from "../dist/platform.js";
 
 const id = `sha256:${"a".repeat(64)}`;
 const receipt = { code: 0, stdout: "", stderr: "", timedOut: false, interrupted: false, outputLimit: false };
 
-test("one image configuration covers local defaults, per-tool overrides and legacy Rust override", () => {
-  assert.deepEqual(LOCAL_WORKER_IMAGES, {
-    kani: "bugsbuddy/kani-worker:security-20261206",
-    cbmc: "bugsbuddy/cbmc-worker:security-20261206",
+test("one image configuration covers published digest-pinned defaults, per-tool overrides and legacy Rust override", () => {
+  assert.deepEqual(PUBLISHED_WORKER_IMAGES, {
+    kani: "docker.io/rahulskumar/bb-kani-worker:0.1.0@sha256:128aad77148eec2b1e26d34c6fafa3eb84a6c380711abac9935cdf441b9cda01",
+    cbmc: "docker.io/rahulskumar/bb-cbmc-worker:0.1.0@sha256:217db104dee1a4a208be4de1f30e7ab03e9b53d69b395be1bd92bc2cecc4dd3a",
   });
-  assert.deepEqual(workerImages({}), LOCAL_WORKER_IMAGES);
+  assert.deepEqual(LOCAL_WORKER_IMAGES, PUBLISHED_WORKER_IMAGES);
+  assert.deepEqual(workerImages({}), PUBLISHED_WORKER_IMAGES);
   assert.deepEqual(workerImages({ KANI_WORKER_IMAGE: id, CBMC_WORKER_IMAGE: "owned/cbmc:local",
     SABKAPROOF_RUNNER_IMAGE: "legacy" }), { kani: id, cbmc: "owned/cbmc:local" });
   assert.equal(workerImages({ SABKAPROOF_RUNNER_IMAGE: "legacy" }).kani, "legacy");
 });
 
 for (const tool of ["kani", "cbmc"]) {
-  test(`${tool} explicit setup builds and probes the exact configured image without pulling`, async () => {
+  test(`${tool} explicit setup pulls the pinned registry image and probes without pulling during execution`, async () => {
     const commands = [];
     const run = async args => {
       commands.push(args);
@@ -36,9 +37,9 @@ for (const tool of ["kani", "cbmc"]) {
       return receipt;
     };
     assert.equal(await setupWorker(tool, () => {}, run), id);
-    const build = commands.find(args => args[0] === "build");
-    assert.equal(build[build.indexOf("-t") + 1], IMAGES[tool]);
-    assert.equal(commands.filter(args => args[0] === "build").length, 1);
+    const pull = commands.find(args => args[0] === "pull");
+    assert.deepEqual(pull, ["pull", "--platform", "linux/amd64", IMAGES[tool]]);
+    assert.equal(commands.filter(args => args[0] === "build").length, 0);
     commands.length = 0;
     assert.equal((await doctor(tool, run)).verificationReady, true);
     assert(!commands.some(args => ["build", "pull"].includes(args[0])));

@@ -1,5 +1,6 @@
 // Explicit operator action only. Never imported by verification or server startup.
 import { doctor, inspectWorker, setupWorker, workerSourceHash } from "../dist/platform.js";
+import { isPinnedRegistryImage } from "../dist/worker-config.js";
 
 const args = process.argv.slice(2).filter(arg => arg !== "--");
 const check = args[0] === "--check";
@@ -22,9 +23,9 @@ if (tools.some(tool => !["kani", "cbmc"].includes(tool)) || new Set(tools).size 
         const imageId = unchanged ? previous.imageId
           : await setupWorker(tool, message => process.stderr.write(`${message}\n`));
         process.stdout.write(`${JSON.stringify({
-          tool, mode: "local-build", tag: previous.tag, imageId,
+          tool, mode: isPinnedRegistryImage(previous.tag) ? "registry-pull" : "local-build", tag: previous.tag, imageId,
           previousImageId: previous.imageId,
-          rollback: previous.imageId ? `Use the previous image ID as the ${tool === "kani" ? "KANI" : "CBMC"}_WORKER_IMAGE override.` : "No previous image at this local tag.",
+          rollback: previous.imageId ? `Use the previous image ID as the ${tool === "kani" ? "KANI" : "CBMC"}_WORKER_IMAGE override.` : "No previous image at this reference.",
         })}\n`);
       }
       const readiness = await doctor(tool);

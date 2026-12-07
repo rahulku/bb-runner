@@ -76,7 +76,8 @@
     "test:container": "node scripts/test-container.mjs",
     "pretest:local": "pnpm run build",
     "test:local": "node --test tests/local-compatibility.mjs",
-    "example:check": "node examples/check.mjs"
+    "example:check": "node examples/check.mjs",
+    "prepare": "pnpm run build"
   },
   "dependencies": {
     "fast-xml-parser": "5.12.0",

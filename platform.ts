@@ -4,7 +4,7 @@ import path from "node:path";
 import { createHash, randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { capture } from "./runtime";
-import { workerImages } from "./worker-config";
+import { isBareImageId, isPinnedRegistryImage, workerImages } from "./worker-config";
 
 export const PLATFORM = "linux/amd64";
 export const assets = path.dirname(typeof import.meta.url === "string" ? fileURLToPath(import.meta.url) : __filename);
@@ -61,10 +61,11 @@ export async function inspectWorker(tool: Tool, run: Runner = capture) {
   try { if (result.code === 0 && !result.timedOut) image = JSON.parse(result.stdout); } catch { /* fail explicitly below */ }
   const exists = Boolean(image.id && /^sha256:[a-f0-9]{64}$/.test(image.id));
   const available = exists && image.os === "linux" && image.architecture === "amd64";
+  const action = isPinnedRegistryImage(IMAGES[tool]) ? "pull" : "build";
   return { tool, tag: IMAGES[tool], available, imageId: exists ? image.id! : null,
     sourceSha256: image.sourceSha256 ?? null,
     platform: exists ? `${image.os}/${image.architecture}` : null,
-    error: available ? null : `${exists ? "Worker has the wrong platform" : "Worker image is unavailable"}. Run bugsbuddy setup --tool ${tool} to build ${PLATFORM}.` };
+    error: available ? null : `${exists ? "Worker has the wrong platform" : "Worker image is unavailable"}. Run bugsbuddy setup --tool ${tool} to ${action} ${PLATFORM}.` };
 }
 
 export async function probeWorker(tool: Tool, imageId: string, run: Runner = capture) {
@@ -105,11 +106,24 @@ export async function workerSourceHash(tool: Tool) {
 }
 
 export async function setupWorker(tool: Tool, log: (message: string) => void = () => undefined, run: Runner = capture) {
-  // A build must not silently replace a caller's pinned rollback/release ID.
-  if (/^sha256:|@/.test(IMAGES[tool])) {
-    throw new Error(`Cannot build over an immutable ${tool} image reference. Use a local tag for setup; keep the pinned image for execution.`);
+  // A setup command must never overwrite a caller's bare local image ID.
+  if (isBareImageId(IMAGES[tool])) {
+    throw new Error(`Cannot setup a bare ${tool} image ID. Use a pinned registry reference or a local tag for setup.`);
   }
   await requireDocker(run);
+  if (isPinnedRegistryImage(IMAGES[tool])) {
+    log(`Pulling pinned ${tool} runner for ${PLATFORM}. No repository is being executed or uploaded.`);
+    const pull = await run(["pull", "--platform", PLATFORM, IMAGES[tool]], 1800000);
+    if (pull.stdout) log(pull.stdout);
+    if (pull.stderr) log(pull.stderr);
+    if (pull.code !== 0 || pull.timedOut || pull.interrupted || pull.outputLimit) {
+      throw new Error((pull.timedOut ? "Worker pull exceeded 30 minutes." : (pull.stderr || pull.stdout).slice(-2000)) + "\n" + MAC_HINT);
+    }
+    return requireWorker(tool, run);
+  }
+  if (IMAGES[tool].includes("@")) {
+    throw new Error(`Invalid immutable ${tool} image reference. Expected a sha256 digest pin.`);
+  }
   log(`Building ${tool} for ${PLATFORM}. Initial downloads may take many minutes (30-minute deadline). No repository is being executed or uploaded.`);
   const sourceSha256 = await workerSourceHash(tool);
   const build = await run(["build", "--platform", PLATFORM,

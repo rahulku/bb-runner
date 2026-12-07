@@ -126,14 +126,17 @@ test("unconsented preparation and executable Cargo configuration launch no conta
   assert.equal(launched, false);
 }));
 
-test("worker source identity matches the declared unpublished candidate", async () => {
+test("worker source identity matches the published 0.1.0 release manifest", async () => {
   const manifest = JSON.parse(await fs.readFile(path.join(root, "release/image-release.json"), "utf8"));
   for (const [file, key] of [["Dockerfile", "dockerfileSha256"], ["entrypoint.sh", "entrypointSha256"]]) {
     const bytes = await fs.readFile(path.join(root, "kani-worker", file));
     assert.equal(createHash("sha256").update(bytes).digest("hex"), manifest[key]);
   }
-  assert.equal(manifest.status, "unpublished");
-  assert.equal(manifest.registryDigest, null);
+  assert.equal(manifest.status, "published");
+  assert.equal(manifest.approvedRegistryRepository, "docker.io/rahulskumar/bb-kani-worker");
+  assert.equal(manifest.registryDigest, "sha256:128aad77148eec2b1e26d34c6fafa3eb84a6c380711abac9935cdf441b9cda01");
+  assert.equal(manifest.cbmcRegistryRepository, "docker.io/rahulskumar/bb-cbmc-worker");
+  assert.equal(manifest.cbmcRegistryDigest, "sha256:217db104dee1a4a208be4de1f30e7ab03e9b53d69b395be1bd92bc2cecc4dd3a");
 });
 
 test("compiled distribution has no incremental compiler cache", async () => {
